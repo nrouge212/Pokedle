@@ -31,7 +31,7 @@
 
             <div class="mode-pill-group">
                 <a href="{{ path('app_game_classic') }}" class="mode-circle active" title="Mode Classique">?</a>
-                <a href="#" class="mode-circle" title="Mode Carte">🃏</a>
+                <a href="{{ path('app_game_card') }}" class="mode-circle" title="Mode Carte">🃏</a>
                 <a href="#" class="mode-circle" title="Mode Silhouette">👤</a>
             </div>
 
@@ -52,68 +52,76 @@
             {% endif %}
         </div>
 
-        <div class="attributes-grid">
-            <div class="attribute-col">
-                <span class="attr-title">Type 1</span>
-                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.type1.status : 'empty-slot' }}">
-                    {{ latest_attempt ? latest_attempt.type1.value : '' }}
+        <div class="attributes-section">
+            {% if latest_attempt %}
+                <div class="guessed-pokemon-name">
+                    {{ latest_attempt.pokemon.name|capitalize }}
                 </div>
-            </div>
+            {% endif %}
 
-            <div class="attribute-col">
-                <span class="attr-title">Type 2</span>
-                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.type2.status : 'empty-slot' }}">
-                    {{ latest_attempt ? latest_attempt.type2.value : '' }}
+            <div class="attributes-grid">
+                <div class="attribute-col">
+                    <span class="attr-title">Type 1</span>
+                    <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.type1.status : 'empty-slot' }}">
+                        {{ latest_attempt ? latest_attempt.type1.value : '' }}
+                    </div>
                 </div>
-            </div>
 
-            <div class="attribute-col">
-                <span class="attr-title">Habitat</span>
-                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.habitat.status : 'empty-slot' }}">
-                    {{ latest_attempt ? latest_attempt.habitat.value : '' }}
+                <div class="attribute-col">
+                    <span class="attr-title">Type 2</span>
+                    <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.type2.status : 'empty-slot' }}">
+                        {{ latest_attempt ? latest_attempt.type2.value : '' }}
+                    </div>
                 </div>
-            </div>
 
-            <div class="attribute-col">
-                <span class="attr-title">Couleurs</span>
-                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.color.status : 'empty-slot' }}">
-                    {{ latest_attempt ? latest_attempt.color.value : '' }}
+                <div class="attribute-col">
+                    <span class="attr-title">Habitat</span>
+                    <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.habitat.status : 'empty-slot' }}">
+                        {{ latest_attempt ? latest_attempt.habitat.value : '' }}
+                    </div>
                 </div>
-            </div>
 
-            <div class="attribute-col">
-                <span class="attr-title">Évolution</span>
-                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.evolution.status : 'empty-slot' }}">
-                    {% if latest_attempt %}
-                        <span>{{ latest_attempt.evolution.value }}</span>
-                        {% if latest_attempt.evolution.arrow %}
-                            <span class="arrow-indicator">{{ latest_attempt.evolution.arrow }}</span>
+                <div class="attribute-col">
+                    <span class="attr-title">Couleurs</span>
+                    <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.color.status : 'empty-slot' }}">
+                        {{ latest_attempt ? latest_attempt.color.value : '' }}
+                    </div>
+                </div>
+
+                <div class="attribute-col">
+                    <span class="attr-title">Évolution</span>
+                    <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.evolution.status : 'empty-slot' }}">
+                        {% if latest_attempt %}
+                            <span>{{ latest_attempt.evolution.value }}</span>
+                            {% if latest_attempt.evolution.arrow %}
+                                <span class="arrow-indicator">{{ latest_attempt.evolution.arrow }}</span>
+                            {% endif %}
                         {% endif %}
-                    {% endif %}
+                    </div>
                 </div>
-            </div>
 
-            <div class="attribute-col">
-                <span class="attr-title">Hauteur</span>
-                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.height.status : 'empty-slot' }}">
-                    {% if latest_attempt %}
-                        <span>{{ latest_attempt.height.value }}</span>
-                        {% if latest_attempt.height.arrow %}
-                            <span class="arrow-indicator">{{ latest_attempt.height.arrow }}</span>
+                <div class="attribute-col">
+                    <span class="attr-title">Hauteur</span>
+                    <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.height.status : 'empty-slot' }}">
+                        {% if latest_attempt %}
+                            <span>{{ latest_attempt.height.value }}</span>
+                            {% if latest_attempt.height.arrow %}
+                                <span class="arrow-indicator">{{ latest_attempt.height.arrow }}</span>
+                            {% endif %}
                         {% endif %}
-                    {% endif %}
+                    </div>
                 </div>
-            </div>
 
-            <div class="attribute-col">
-                <span class="attr-title">Poids</span>
-                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.weight.status : 'empty-slot' }}">
-                    {% if latest_attempt %}
-                        <span>{{ latest_attempt.weight.value }}</span>
-                        {% if latest_attempt.weight.arrow %}
-                            <span class="arrow-indicator">{{ latest_attempt.weight.arrow }}</span>
+                <div class="attribute-col">
+                    <span class="attr-title">Poids</span>
+                    <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.weight.status : 'empty-slot' }}">
+                        {% if latest_attempt %}
+                            <span>{{ latest_attempt.weight.value }}</span>
+                            {% if latest_attempt.weight.arrow %}
+                                <span class="arrow-indicator">{{ latest_attempt.weight.arrow }}</span>
+                            {% endif %}
                         {% endif %}
-                    {% endif %}
+                    </div>
                 </div>
             </div>
         </div>
@@ -167,7 +175,7 @@
         <section class="history-list">
             {% for attempt in attempts|slice(1) %}
                 <div class="history-row">
-                    <div class="history-sprite">
+                    <div class="history-sprite" title="{{ attempt.pokemon.name|capitalize }}">
                         <img src="{{ attempt.pokemon.image }}" alt="{{ attempt.pokemon.name }}">
                     </div>
                     <div class="history-cell status-{{ attempt.type1.status }}">{{ attempt.type1.value }}</div>

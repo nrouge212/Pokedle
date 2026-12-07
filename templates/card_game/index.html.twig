@@ -1,0 +1,251 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pokédle - Mode Carte{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/classic.css') }}">
+    <style>
+        .card-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        .card-frame {
+            position: relative;
+            width: 245px;
+            height: 315px;
+            border-radius: 24px;
+            border: 6px solid #092968;
+            background-color: #092968;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .card-frame.won-frame {
+            height: 345px;
+            border-color: #16a34a;
+        }
+        .card-artwork {
+            width: 100%;
+            height: 100%;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+            transition: filter 0.35s ease, transform 0.35s ease;
+        }
+        .card-artwork.masked {
+            background-size: cover;
+            background-position: 50% 32%;
+            transform-origin: 50% 32%;
+        }
+        .card-artwork.revealed {
+            background-size: contain;
+            background-position: center;
+        }
+        .card-attempts {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        .card-attempt-pill {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.45rem 1.4rem;
+            border-radius: 999px;
+            min-width: 280px;
+            font-size: 0.78rem;
+        }
+        .card-attempt-pill img {
+            width: 42px;
+            height: 42px;
+            image-rendering: pixelated;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="pokedle-screen">
+    <img class="decor-pokemon decor-left" src="{{ asset('images/zekrom.png') }}" alt="Zekrom">
+    <img class="decor-pokemon decor-right" src="{{ asset('images/reshiram.png') }}" alt="Reshiram">
+    <img class="decor-pokemon decor-top" src="{{ asset('images/victini.png') }}" alt="Victini">
+
+    <div class="coins-badge">
+        <span>{{ coins }}</span>
+        <img src="{{ asset('images/coin.png') }}" alt="Pièce">
+    </div>
+
+    <header class="pokedle-header">
+        <a href="{{ path('app_home') }}">
+            <img class="pokedle-logo-img" src="{{ asset('images/logo-pokedle.png') }}" alt="Pokédle">
+        </a>
+
+        <nav class="mode-toolbar">
+            <button type="button" class="circle-btn help-btn" data-open-modal="modal-about" title="À propos">?</button>
+
+            <div class="mode-pill-group">
+                <a href="{{ path('app_game_classic') }}" class="mode-circle" title="Mode Classique">?</a>
+                <a href="{{ path('app_game_card') }}" class="mode-circle active" title="Mode Carte">🃏</a>
+                <a href="#" class="mode-circle" title="Mode Silhouette">👤</a>
+            </div>
+
+            <button type="button" class="circle-btn hint-btn" data-open-modal="modal-hint" title="Acheter un indice">💡</button>
+        </nav>
+    </header>
+
+    {% if unlocked_hint %}
+        <div class="active-hint-banner">
+            Indice : {{ unlocked_hint }}
+        </div>
+    {% endif %}
+
+    <main class="card-stage">
+        <div class="card-frame {{ won ? 'won-frame' : '' }}" oncontextmenu="return false;">
+            {% if target and target.cardImage %}
+                <div
+                    class="card-artwork {{ won ? 'revealed' : 'masked' }}"
+                    style="background-image: url('{{ target.cardImage }}');{% if not won %} filter: blur({{ blur_px }}px); transform: scale({{ scale }});{% endif %}"
+                ></div>
+            {% endif %}
+        </div>
+    </main>
+
+    <section class="search-section">
+        <form method="post" action="{{ path('app_game_card') }}" id="guess-form" class="search-wrapper">
+            <input
+                type="text"
+                id="pokemon-search"
+                name="pokemon_name"
+                placeholder="Entrez un nom de Pokémon..."
+                autocomplete="off"
+                {% if won %}disabled{% endif %}
+                required
+            >
+            <div id="autocomplete-list" class="autocomplete-dropdown hidden"></div>
+        </form>
+    </section>
+
+    <section class="bottom-area">
+        <div class="side-nav-buttons">
+            <a href="#" class="navy-pill-btn">Classement</a>
+            <a href="#" class="navy-pill-btn">Mon Compte</a>
+        </div>
+
+        {% if won %}
+            <a href="{{ path('app_game_card_reset') }}" class="next-game-btn">Jeu suivant</a>
+        {% endif %}
+    </section>
+
+    {% if attempts|length > 0 %}
+        <section class="card-attempts">
+            {% for attempt in attempts %}
+                <div class="card-attempt-pill {{ attempt.correct ? 'status-correct' : 'status-wrong' }}">
+                    <img src="{{ attempt.pokemon.image }}" alt="{{ attempt.pokemon.name }}">
+                    <span>{{ attempt.pokemon.name|capitalize }}</span>
+                </div>
+            {% endfor %}
+        </section>
+    {% endif %}
+</div>
+
+<div id="modal-about" class="pokedle-modal hidden">
+    <div class="modal-box modal-about-box">
+        <button type="button" class="modal-close" data-close-modal>X</button>
+        <h2 class="modal-heading">À propos</h2>
+        <p>Devine de quel Pokémon il s'agit !</p>
+        <p>À chaque essai, l'image devient progressivement plus nette, mais seule la partie représentant le Pokémon est dévoilée.<br>Bonne chance !</p>
+    </div>
+</div>
+
+<div id="modal-hint" class="pokedle-modal hidden">
+    <div class="modal-box modal-hint-box">
+        <button type="button" class="modal-close" data-close-modal>X</button>
+        <div class="modal-coins-pill">{{ coins }} <img src="{{ asset('images/coin.png') }}" alt="Pièce"></div>
+        <p class="hint-question">Voulez-vous un indice ???</p>
+        <p class="hint-cost">Coût = 60 <img src="{{ asset('images/coin.png') }}" alt="Pièce"></p>
+        <form method="post" action="{{ path('app_game_card_hint') }}">
+            <button type="submit" class="validate-hint-btn" {% if coins < 60 or unlocked_hint %}disabled{% endif %}>
+                Valider
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+(() => {
+    const pokemons = {{ pokemons_json|json_encode|raw }};
+    const searchInput = document.getElementById('pokemon-search');
+    const dropdown = document.getElementById('autocomplete-list');
+    const guessForm = document.getElementById('guess-form');
+
+    if (searchInput && dropdown && guessForm) {
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.trim().toLowerCase();
+            dropdown.innerHTML = '';
+
+            if (!query) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            const matches = pokemons
+                .filter(p => p.name.startsWith(query))
+                .slice(0, 5);
+
+            if (matches.length === 0) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            matches.forEach(pokemon => {
+                const item = document.createElement('div');
+                item.className = 'autocomplete-item';
+                item.innerHTML = `<img src="${pokemon.image}" alt="${pokemon.name}"><span>${pokemon.name}</span>`;
+                item.addEventListener('click', () => {
+                    searchInput.value = pokemon.name;
+                    dropdown.classList.add('hidden');
+                    guessForm.submit();
+                });
+                dropdown.appendChild(item);
+            });
+
+            dropdown.classList.remove('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!guessForm.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+    }
+
+    document.querySelectorAll('[data-open-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const modal = document.getElementById(btn.dataset.openModal);
+            if (modal) modal.classList.remove('hidden');
+        });
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const modal = btn.closest('.pokedle-modal');
+            if (modal) modal.classList.add('hidden');
+        });
+    });
+})();
+</script>
+{% endblock %}

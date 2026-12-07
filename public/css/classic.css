@@ -10,6 +10,24 @@ body {
     min-height: 100vh;
 }
 
+.attributes-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+}
+
+.guessed-pokemon-name {
+    background-color: #092968;
+    border: 3px solid #ffdc00;
+    border-radius: 999px;
+    padding: 0.55rem 1.6rem;
+    font-size: 1rem;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #06163d;
+    letter-spacing: 1px;
+}
+
 .pokedle-screen {
     position: relative;
     max-width: 1200px;
@@ -250,6 +268,8 @@ body {
 }
 
 .search-section {
+    position: relative;
+    z-index: 20;
     display: flex;
     justify-content: center;
     margin: 1.4rem 0;
