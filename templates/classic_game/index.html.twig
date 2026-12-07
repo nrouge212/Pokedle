@@ -1,0 +1,284 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pokédle - Classique{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/classic.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="pokedle-screen">
+    <img class="decor-pokemon decor-left" src="{{ asset('images/zekrom.png') }}" alt="Zekrom">
+    <img class="decor-pokemon decor-right" src="{{ asset('images/reshiram.png') }}" alt="Reshiram">
+    <img class="decor-pokemon decor-top" src="{{ asset('images/victini.png') }}" alt="Victini">
+
+    <div class="coins-badge">
+        <span>{{ coins }}</span>
+        <img src="{{ asset('images/coin.png') }}" alt="Pièce">
+    </div>
+
+    <header class="pokedle-header">
+        <a href="{{ path('app_home') }}">
+            <img class="pokedle-logo-img" src="{{ asset('images/logo-pokedle.png') }}" alt="Pokédle">
+        </a>
+
+        <nav class="mode-toolbar">
+            <button type="button" class="circle-btn help-btn" data-open-modal="modal-about" title="À propos">?</button>
+
+            <div class="mode-pill-group">
+                <a href="{{ path('app_game_classic') }}" class="mode-circle active" title="Mode Classique">?</a>
+                <a href="#" class="mode-circle" title="Mode Carte">🃏</a>
+                <a href="#" class="mode-circle" title="Mode Silhouette">👤</a>
+            </div>
+
+            <button type="button" class="circle-btn hint-btn" data-open-modal="modal-hint" title="Acheter un indice">💡</button>
+        </nav>
+    </header>
+
+    {% if unlocked_hint %}
+        <div class="active-hint-banner">
+            Indice : {{ unlocked_hint }}
+        </div>
+    {% endif %}
+
+    <main class="board-container">
+        <div class="showcase-card {{ won ? 'status-correct' : (latest_attempt ? 'status-wrong' : 'empty-slot') }}">
+            {% if latest_attempt %}
+                <img src="{{ latest_attempt.pokemon.image }}" alt="{{ latest_attempt.pokemon.name }}">
+            {% endif %}
+        </div>
+
+        <div class="attributes-grid">
+            <div class="attribute-col">
+                <span class="attr-title">Type 1</span>
+                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.type1.status : 'empty-slot' }}">
+                    {{ latest_attempt ? latest_attempt.type1.value : '' }}
+                </div>
+            </div>
+
+            <div class="attribute-col">
+                <span class="attr-title">Type 2</span>
+                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.type2.status : 'empty-slot' }}">
+                    {{ latest_attempt ? latest_attempt.type2.value : '' }}
+                </div>
+            </div>
+
+            <div class="attribute-col">
+                <span class="attr-title">Habitat</span>
+                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.habitat.status : 'empty-slot' }}">
+                    {{ latest_attempt ? latest_attempt.habitat.value : '' }}
+                </div>
+            </div>
+
+            <div class="attribute-col">
+                <span class="attr-title">Couleurs</span>
+                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.color.status : 'empty-slot' }}">
+                    {{ latest_attempt ? latest_attempt.color.value : '' }}
+                </div>
+            </div>
+
+            <div class="attribute-col">
+                <span class="attr-title">Évolution</span>
+                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.evolution.status : 'empty-slot' }}">
+                    {% if latest_attempt %}
+                        <span>{{ latest_attempt.evolution.value }}</span>
+                        {% if latest_attempt.evolution.arrow %}
+                            <span class="arrow-indicator">{{ latest_attempt.evolution.arrow }}</span>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="attribute-col">
+                <span class="attr-title">Hauteur</span>
+                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.height.status : 'empty-slot' }}">
+                    {% if latest_attempt %}
+                        <span>{{ latest_attempt.height.value }}</span>
+                        {% if latest_attempt.height.arrow %}
+                            <span class="arrow-indicator">{{ latest_attempt.height.arrow }}</span>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="attribute-col">
+                <span class="attr-title">Poids</span>
+                <div class="attr-box {{ latest_attempt ? 'status-' ~ latest_attempt.weight.status : 'empty-slot' }}">
+                    {% if latest_attempt %}
+                        <span>{{ latest_attempt.weight.value }}</span>
+                        {% if latest_attempt.weight.arrow %}
+                            <span class="arrow-indicator">{{ latest_attempt.weight.arrow }}</span>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="search-section">
+        <form method="post" action="{{ path('app_game_classic') }}" id="guess-form" class="search-wrapper">
+            <input
+                type="text"
+                id="pokemon-search"
+                name="pokemon_name"
+                placeholder="Entrez un nom de Pokémon..."
+                autocomplete="off"
+                {% if won %}disabled{% endif %}
+                required
+            >
+            <div id="autocomplete-list" class="autocomplete-dropdown hidden"></div>
+        </form>
+    </section>
+
+    <section class="bottom-area">
+        <div class="side-nav-buttons">
+            <a href="#" class="navy-pill-btn">Classement</a>
+            <a href="#" class="navy-pill-btn">Mon Compte</a>
+        </div>
+
+        {% if won %}
+            <a href="{{ path('app_game_classic_reset') }}" class="next-game-btn">Jeu suivant</a>
+        {% else %}
+            <div class="legend-card">
+                <div class="legend-title">legende de couleurs</div>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="legend-square status-correct"></span>
+                        <span>Correct</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-square status-partial"></span>
+                        <span>Partiel</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-square status-wrong"></span>
+                        <span>Incorrect</span>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </section>
+
+    {% if attempts|length > 1 %}
+        <section class="history-list">
+            {% for attempt in attempts|slice(1) %}
+                <div class="history-row">
+                    <div class="history-sprite">
+                        <img src="{{ attempt.pokemon.image }}" alt="{{ attempt.pokemon.name }}">
+                    </div>
+                    <div class="history-cell status-{{ attempt.type1.status }}">{{ attempt.type1.value }}</div>
+                    <div class="history-cell status-{{ attempt.type2.status }}">{{ attempt.type2.value }}</div>
+                    <div class="history-cell status-{{ attempt.habitat.status }}">{{ attempt.habitat.value }}</div>
+                    <div class="history-cell status-{{ attempt.color.status }}">{{ attempt.color.value }}</div>
+                    <div class="history-cell status-{{ attempt.evolution.status }}">{{ attempt.evolution.value }} {{ attempt.evolution.arrow }}</div>
+                    <div class="history-cell status-{{ attempt.height.status }}">{{ attempt.height.value }} {{ attempt.height.arrow }}</div>
+                    <div class="history-cell status-{{ attempt.weight.status }}">{{ attempt.weight.value }} {{ attempt.weight.arrow }}</div>
+                </div>
+            {% endfor %}
+        </section>
+    {% endif %}
+</div>
+
+<div id="modal-about" class="pokedle-modal hidden">
+    <div class="modal-box modal-about-box">
+        <button type="button" class="modal-close" data-close-modal>X</button>
+        <h2 class="modal-heading">À propos</h2>
+        <p>🎮 Comment jouer ?</p>
+        <p>1. Trouve le Pokémon<br>Entre le nom d'un Pokémon pour découvrir ses propriétés.<br>La couleur des tuiles t'indique si tu es proche de la réponse :</p>
+        <ul class="modal-list">
+            <li>🟢 Vert : correspondance exacte</li>
+            <li>🟠 Orange : correspondance partielle</li>
+            <li>🔴 Rouge : aucune correspondance</li>
+            <li>⬆️⬇️ Flèches : indiquent si la valeur est plus haute ou plus basse que celle du Pokémon recherché.</li>
+        </ul>
+        <p>2. Compare les propriétés</p>
+        <ul class="modal-list">
+            <li>• Type 1 / Type 2 : ses types élémentaires</li>
+            <li>• Habitat : son environnement naturel</li>
+            <li>• Couleur(s) : ses couleurs principales</li>
+            <li>• Évolution : son stade d'évolution (1 à 3)</li>
+            <li>• Hauteur : sa taille en mètres</li>
+            <li>• Poids : son poids en kilogrammes</li>
+        </ul>
+        <hr class="modal-divider">
+        <h3 class="modal-subheading">Indices</h3>
+        <p>💡 Avec les pokecoins tu peux acheter des indices pour t'aider ou alors à gagner plus rapidement.</p>
+    </div>
+</div>
+
+<div id="modal-hint" class="pokedle-modal hidden">
+    <div class="modal-box modal-hint-box">
+        <button type="button" class="modal-close" data-close-modal>X</button>
+        <div class="modal-coins-pill">{{ coins }} <img src="{{ asset('images/coin.png') }}" alt="Pièce"></div>
+        <p class="hint-question">Voulez-vous un indice ???</p>
+        <p class="hint-cost">Coût = 60 <img src="{{ asset('images/coin.png') }}" alt="Pièce"></p>
+        <form method="post" action="{{ path('app_game_classic_hint') }}">
+            <button type="submit" class="validate-hint-btn" {% if coins < 60 or unlocked_hint %}disabled{% endif %}>
+                Valider
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const pokemons = {{ pokemons_json|json_encode|raw }};
+    const searchInput = document.getElementById('pokemon-search');
+    const dropdown = document.getElementById('autocomplete-list');
+    const guessForm = document.getElementById('guess-form');
+
+    searchInput.addEventListener('input', () => {
+        const query = searchInput.value.trim().toLowerCase();
+        dropdown.innerHTML = '';
+
+        if (!query) {
+            dropdown.classList.add('hidden');
+            return;
+        }
+
+        const matches = pokemons
+            .filter(p => p.name.startsWith(query))
+            .slice(0, 5);
+
+        if (matches.length === 0) {
+            dropdown.classList.add('hidden');
+            return;
+        }
+
+        matches.forEach(pokemon => {
+            const item = document.createElement('div');
+            item.className = 'autocomplete-item';
+            item.innerHTML = `<img src="${pokemon.image}" alt="${pokemon.name}"><span>${pokemon.name}</span>`;
+            item.addEventListener('click', () => {
+                searchInput.value = pokemon.name;
+                dropdown.classList.add('hidden');
+                guessForm.submit();
+            });
+            dropdown.appendChild(item);
+        });
+
+        dropdown.classList.remove('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!guessForm.contains(e.target)) {
+            dropdown.classList.add('hidden');
+        }
+    });
+
+    document.querySelectorAll('[data-open-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.getElementById(btn.dataset.openModal).classList.remove('hidden');
+        });
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            btn.closest('.pokedle-modal').classList.add('hidden');
+        });
+    });
+</script>
+{% endblock %}
