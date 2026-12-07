@@ -1,10 +1,22 @@
+
 {% extends 'base.html.twig' %}
 
 {% block title %}Pokedle - Accueil{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
+
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+
+    <style>
+        .home-container {
+            background-image: url("{{ asset('images/fond-pokedle.png') }}");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+    </style>
 {% endblock %}
 
 {% block body %}
@@ -17,25 +29,14 @@
         <img src="{{ asset('images/coin.png') }}" alt="Pièce">
     </div>
 
-    <!-- Pokémon décoratifs -->
-    <img class="pokemon pokemon-left"
-         src="{{ asset('images/zekrom.png') }}"
-         alt="Zekrom">
-
-    <img class="pokemon pokemon-right"
-         src="{{ asset('images/reshiram.png') }}"
-         alt="Reshiram">
-
-    <img class="pokemon pokemon-top"
-         src="{{ asset('images/victini.png') }}"
-         alt="Victini">
-
     <!-- Menu principal -->
     <main class="main-menu">
 
-        <img class="logo"
-             src="{{ asset('images/logo-pokedle.png') }}"
-             alt="Pokedle">
+        <img
+            class="logo"
+            src="{{ asset('images/logo-pokedle.png') }}"
+            alt="Pokedle"
+        >
 
         <div class="menu-buttons">
 
@@ -54,13 +55,15 @@
             </a>
 
             <a href="#" class="menu-button">
-                Carte
-                <span class="button-icon">🃏</span>
+                <span>Carte</span>
+                <img src="{{ asset('images/icon-card.png') }}"
+                     class="button-icon" alt="">
             </a>
 
             <a href="#" class="menu-button">
-                Silhouette
-                <span class="button-icon">🌑</span>
+                <span>Silhouette</span>
+                <img src="{{ asset('images/icon-silhouette.png') }}"
+                     class="button-icon" alt="">
             </a>
 
         </div>
@@ -69,8 +72,15 @@
 
     <!-- Boutons secondaires -->
     <div class="secondary-buttons">
-        <a href="#" class="secondary-button">Classement 🏆</a>
-        <a href="#" class="secondary-button">Se connecter</a>
+
+        <a href="#" class="secondary-button">
+            Classement 🏆
+        </a>
+
+        <a href="#" class="secondary-button">
+            Se connecter
+        </a>
+
     </div>
 
 </div>
