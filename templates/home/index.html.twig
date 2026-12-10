@@ -40,23 +40,21 @@
 
         <div class="menu-buttons">
 
-            <a href="#" class="menu-button play-button">
-                <span>Jouer</span>
-                <img src="{{ asset('images/icon-game.png') }}"
-                     class="button-icon" alt="">
+            <a href="{{ path('app_game_classic') }}" class="menu-button play-button">
+                Jouer
+                <span class="button-icon">🎮</span>
             </a>
 
             <div class="training-title">
                 Entrainement
             </div>
 
-            <a href="#" class="menu-button">
-                <span>Wordle</span>
-                <img src="{{ asset('images/icon-pokedle.png') }}"
-                     class="button-icon" alt="">
+            <a href="{{ path('app_game_classic') }}" class="menu-button">
+                Wordle
+                <span class="button-icon">🔎</span>
             </a>
 
-            <a href="#" class="menu-button">
+            <a href="{{ path('app_game_card') }}" class="menu-button">
                 <span>Carte</span>
                 <img src="{{ asset('images/icon-card.png') }}"
                      class="button-icon" alt="">
