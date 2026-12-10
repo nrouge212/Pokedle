@@ -1,14 +1,14 @@
 
-/* ==============================
+/* 
    POLICE PIXELIFY SANS
-============================== */
+ */
 
 @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
 
 
-/* ==============================
+/* 
    REINITIALISATION
-============================== */
+ */
 
 * {
     margin: 0;
@@ -28,9 +28,9 @@ body {
 }
 
 
-/* ==============================
+/* 
    FOND D'ECRAN
-============================== */
+ */
 
 .home-container {
     width: 100%;
@@ -52,9 +52,9 @@ body {
 }
 
 
-/* ==============================
+/* 
    MENU PRINCIPAL
-============================== */
+ */
 
 .main-menu {
     position: absolute;
@@ -74,9 +74,9 @@ body {
 }
 
 
-/* ==============================
+/* 
    LOGO
-============================== */
+ */
 
 .logo {
     width: 540px;
@@ -91,9 +91,9 @@ body {
 }
 
 
-/* ==============================
+/* 
    BOUTONS PRINCIPAUX
-============================== */
+ */
 
 .menu-buttons {
     display: flex;
@@ -144,9 +144,9 @@ body {
 }
 
 
-/* ==============================
+/* 
    IMAGES DES BOUTONS
-============================== */
+ */
 
 .button-icon {
     position: absolute;
@@ -165,9 +165,9 @@ body {
 }
 
 
-/* ==============================
+/* 
    TITRE ENTRAINEMENT
-============================== */
+ */
 
 .training-title {
     font-size: 25px;
@@ -184,9 +184,9 @@ body {
 }
 
 
-/* ==============================
+/* 
    COMPTEUR DE PIECES
-============================== */
+ */
 
 .coin-counter {
     position: absolute;
@@ -226,9 +226,9 @@ body {
 }
 
 
-/* ==============================
+/* 
    BOUTONS SECONDAIRES
-============================== */
+ */
 
 .secondary-buttons {
     position: absolute;
@@ -281,9 +281,9 @@ body {
 }
 
 
-/* ==============================
+/* 
    ECRANS MOINS LARGES
-============================== */
+ */
 
 @media (max-width: 900px) {
 
@@ -319,9 +319,9 @@ body {
 }
 
 
-/* ==============================
+/* 
    ECRANS PEU HAUTS
-============================== */
+ */
 
 @media (max-height: 750px) {
 
