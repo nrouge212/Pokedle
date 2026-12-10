@@ -1,0 +1,144 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Pokedle - Silhouette{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+
+    <link rel="stylesheet" href="{{ asset('css/silhouette.css') }}">
+
+    <style>
+        .silhouette-container {
+            background-image: url("{{ asset('images/fond-pokedle.png') }}");
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+
+<div class="silhouette-container">
+
+    <!-- Logo -->
+    <a href="{{ path('app_home') }}" class="logo-link">
+        <img
+            src="{{ asset('images/logo-pokedle.png') }}"
+            alt="Pokedle"
+            class="logo"
+        >
+    </a>
+
+    <!-- Compteur de pièces -->
+    <div class="coin-counter">
+        <span>999</span>
+        <img src="{{ asset('images/coin.png') }}" alt="Pièce">
+    </div>
+
+    <!-- Bouton retour -->
+    <a href="{{ path('app_home') }}" class="back-button">
+        ← Retour
+    </a>
+
+    <!-- Jeu -->
+    <main class="game-container">
+
+        <!-- Navigation du jeu -->
+        <div class="game-navigation">
+
+            <div class="navigation-icon">
+                ?
+            </div>
+
+            <div class="navigation-bar">
+                <span class="active-icon">?</span>
+                <span>🎴</span>
+                <span>🌑</span>
+            </div>
+
+            <div class="navigation-icon">
+                💡
+            </div>
+
+        </div>
+
+        <!-- Titre -->
+        <h1 class="game-title">
+            SILHOUETTE
+        </h1>
+
+        <p class="game-description">
+            Devine le Pokémon grâce à sa silhouette !
+        </p>
+
+        <!-- Sprite du Pokémon -->
+        <div class="pokemon-container">
+
+            {% if pokemon.image starts with 'http' %}
+                <img
+                    src="{{ pokemon.image }}"
+                    alt="Silhouette mystère"
+                    class="pokemon-sprite"
+                >
+            {% else %}
+                <img
+                    src="{{ asset(pokemon.image) }}"
+                    alt="Silhouette mystère"
+                    class="pokemon-sprite"
+                >
+            {% endif %}
+
+        </div>
+
+        <!-- Messages -->
+        <div class="game-messages">
+
+            {% for message in app.flashes('success') %}
+                <div class="success-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+
+            {% for message in app.flashes('error') %}
+                <div class="error-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- Formulaire -->
+        <form method="POST" action="{{ path('app_silhouette') }}" class="answer-form">
+
+            <input
+                type="text"
+                name="answer"
+                placeholder="Nom du Pokémon..."
+                autocomplete="off"
+                autofocus
+                required
+            >
+
+            <button type="submit">
+                VALIDER
+            </button>
+
+        </form>
+
+    </main>
+
+    <!-- Boutons secondaires -->
+    <div class="secondary-buttons">
+
+        <a href="#" class="secondary-button">
+            Classement 🏆
+        </a>
+
+        <a href="#" class="secondary-button">
+            Mon compte
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

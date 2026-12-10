@@ -1,14 +1,10 @@
 <?php
-
 namespace App\Repository;
 
 use App\Entity\Pokemon;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @extends ServiceEntityRepository<Pokemon>
- */
 class PokemonRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -16,28 +12,32 @@ class PokemonRepository extends ServiceEntityRepository
         parent::__construct($registry, Pokemon::class);
     }
 
-//    /**
-//     * @return Pokemon[] Returns an array of Pokemon objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('p')
-//            ->andWhere('p.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('p.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    public function findRandomWithImage(?int $excludeId = null): ?Pokemon
+    {
+        $queryBuilder = $this->createQueryBuilder('p')
+            ->where('p.image IS NOT NULL')
+            ->andWhere("p.image != ''");
 
-//    public function findOneBySomeField($value): ?Pokemon
-//    {
-//        return $this->createQueryBuilder('p')
-//            ->andWhere('p.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+        if ($excludeId !== null) {
+            $queryBuilder
+                ->andWhere('p.id != :excludeId')
+                ->setParameter('excludeId', $excludeId);
+        }
+
+        $pokemons = $queryBuilder->getQuery()->getResult();
+
+        if (empty($pokemons) && $excludeId !== null) {
+            $pokemons = $this->createQueryBuilder('p')
+                ->where('p.image IS NOT NULL')
+                ->andWhere("p.image != ''")
+                ->getQuery()
+                ->getResult();
+        }
+
+        if (empty($pokemons)) {
+            return null;
+        }
+
+        return $pokemons[array_rand($pokemons)];
+    }
 }

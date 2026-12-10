@@ -1,0 +1,513 @@
+
+/* ==============================
+   POLICE
+============================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
+
+
+/* ==============================
+   REINITIALISATION
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Pixelify Sans', sans-serif;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+
+/* ==============================
+   FOND D'ECRAN
+============================== */
+
+.silhouette-container {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding: 10px 15px 90px;
+}
+
+
+/* ==============================
+   LOGO
+============================== */
+
+.logo-link {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    z-index: 2;
+}
+
+.logo {
+    width: 300px;
+    max-width: 65vw;
+    height: auto;
+    max-height: 115px;
+    object-fit: contain;
+}
+
+
+/* ==============================
+   COMPTEUR DE PIECES
+============================== */
+
+.coin-counter {
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    z-index: 5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 90px;
+    height: 40px;
+
+    padding: 0 12px;
+
+    background-color: #0b2d68;
+    border: 2px solid #ffdc00;
+    border-radius: 30px;
+}
+
+.coin-counter span {
+    color: white;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.coin-counter img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+
+/* ==============================
+   BOUTON RETOUR
+============================== */
+
+.back-button {
+    position: absolute;
+
+    top: 20px;
+    left: 15px;
+
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 18px;
+
+    background-color: #0b2d68;
+    border: 2px solid #ffdc00;
+    border-radius: 30px;
+
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.back-button:hover {
+    background-color: #061b42;
+    transform: scale(1.05);
+}
+
+
+/* ==============================
+   CONTENEUR DU JEU
+============================== */
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 550px;
+
+    margin-top: 5px;
+
+    z-index: 2;
+}
+
+
+/* ==============================
+   NAVIGATION DU JEU
+============================== */
+
+.game-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+}
+
+.navigation-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    width: 215px;
+    height: 42px;
+
+    background-color: #0b2d68;
+    border: 2px solid #ffdc00;
+    border-radius: 10px;
+}
+
+.navigation-bar span,
+.navigation-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 35px;
+    height: 35px;
+
+    background-color: #0b2d68;
+    border: 2px solid #ffdc00;
+    border-radius: 50%;
+
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.navigation-icon {
+    width: 38px;
+    height: 38px;
+    background-color: #eeeeee;
+    color: #0b2d68;
+}
+
+.navigation-bar .active-icon {
+    background-color: #ffdc00;
+    color: #0b2d68;
+}
+
+
+/* ==============================
+   TITRE
+============================== */
+
+.game-title {
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+
+    text-align: center;
+
+    text-shadow: 3px 3px 3px black;
+
+    margin-bottom: 5px;
+}
+
+.game-description {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+
+    text-align: center;
+
+    text-shadow: 2px 2px 3px black;
+
+    margin-bottom: 5px;
+}
+
+
+/* ==============================
+   SPRITE POKEMON
+============================== */
+
+.pokemon-container {
+    width: 220px;
+    height: 160px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto 8px;
+}
+
+.pokemon-sprite {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    /* Transforme le sprite en silhouette noire */
+    filter: brightness(0) saturate(100%);
+}
+
+
+/* ==============================
+   MESSAGES
+============================== */
+
+.game-messages {
+    min-height: 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.success-message {
+    color: #ffffff;
+    background-color: #187b35;
+    border: 2px solid #ffdc00;
+    border-radius: 20px;
+
+    padding: 5px 15px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.error-message {
+    color: white;
+    background-color: #a51f1f;
+    border: 2px solid #ffdc00;
+    border-radius: 20px;
+
+    padding: 5px 15px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+
+/* ==============================
+   FORMULAIRE
+============================== */
+
+.answer-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 350px;
+
+    gap: 12px;
+}
+
+.answer-form input {
+    width: 100%;
+    height: 48px;
+
+    border: none;
+    outline: none;
+
+    border-radius: 30px;
+
+    padding: 0 20px;
+
+    background-color: white;
+
+    color: #0b2d68;
+    font-size: 18px;
+    text-align: center;
+
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+}
+
+.answer-form input::placeholder {
+    color: #888888;
+}
+
+.answer-form input:focus {
+    outline: 3px solid #ffdc00;
+}
+
+.answer-form button {
+    width: 190px;
+    height: 45px;
+
+    background-color: #0b2d68;
+    border: 3px solid #ffdc00;
+    border-radius: 30px;
+
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.answer-form button:hover {
+    background-color: #061b42;
+    transform: scale(1.05);
+}
+
+.answer-form button:active {
+    transform: scale(0.97);
+}
+
+
+/* ==============================
+   BOUTONS SECONDAIRES
+============================== */
+
+.secondary-buttons {
+    position: absolute;
+
+    bottom: 20px;
+    left: 15px;
+
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.secondary-button {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    min-width: 195px;
+    height: 40px;
+
+    padding: 0 20px;
+
+    background-color: #0b2d68;
+    border: 2px solid #ffdc00;
+    border-radius: 30px;
+
+    color: white;
+    font-weight: 700;
+    font-size: 17px;
+
+    text-decoration: none;
+
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.secondary-button:hover {
+    background-color: #061b42;
+    transform: scale(1.04);
+}
+
+
+/* ==============================
+   ECRANS MOINS LARGES
+============================== */
+
+@media (max-width: 600px) {
+
+    .logo {
+        width: 230px;
+    }
+
+    .game-title {
+        font-size: 27px;
+    }
+
+    .game-description {
+        font-size: 15px;
+    }
+
+    .pokemon-container {
+        width: 190px;
+        height: 145px;
+    }
+
+    .navigation-bar {
+        width: 175px;
+        gap: 10px;
+    }
+
+    .back-button {
+        top: 65px;
+        left: 10px;
+        font-size: 14px;
+    }
+
+    .coin-counter {
+        top: 12px;
+        right: 10px;
+    }
+
+    .secondary-buttons {
+        bottom: 10px;
+        left: 10px;
+    }
+
+    .secondary-button {
+        min-width: 155px;
+        height: 35px;
+        font-size: 14px;
+    }
+}
+
+
+/* ==============================
+   ECRANS PEU HAUTS
+============================== */
+
+@media (max-height: 650px) {
+
+    .logo {
+        max-height: 75px;
+    }
+
+    .game-container {
+        margin-top: 0;
+    }
+
+    .pokemon-container {
+        height: 120px;
+    }
+
+    .game-description {
+        margin-bottom: 0;
+    }
+
+    .secondary-buttons {
+        bottom: 8px;
+    }
+}
