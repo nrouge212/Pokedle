@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Résultat - Pokedle{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/resultat.css') }}">
+{% endblock %}
+
+{% block body %}
+<main class="resultat-page">
+    <div class="resultat-box">
+        <div class="modes-icons">
+            <div class="mode-badge {{ run.classic.done ? 'done' : '' }}">
+                <img src="{{ asset('images/icon-pokedle.png') }}" alt="Mode Classique">
+            </div>
+            <div class="mode-badge {{ run.card.done ? 'done' : '' }}">
+                <img src="{{ asset('images/icon-card.png') }}" alt="Mode Cartes">
+            </div>
+            <div class="mode-badge {{ run.silhouette.done ? 'done' : '' }}">
+                <img src="{{ asset('images/icon-silhouette.png') }}" alt="Mode Silhouette">
+            </div>
+        </div>
+
+        <div class="score-line">
+            <span class="modes-count">{{ modesReussis }}/3</span>
+            <span class="total-pts">+{{ total }} pts</span>
+        </div>
+
+        <a href="{{ path('app_home') }}" class="btn-menu">Menu</a>
+
+        <button type="button" id="open-rules-btn" class="btn-help" aria-label="Règles des points">?</button>
+    </div>
+
+    <div id="rules-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <button type="button" id="close-rules-btn" class="btn-close" aria-label="Fermer">X</button>
+            <h2>regles point</h2>
+            <hr>
+
+            <p class="subtitle">Points par mode</p>
+            <p>100 points au départ pour chaque mode.</p>
+
+            <p class="subtitle">Points perdus :</p>
+            <ul>
+                <li>Mauvaise réponse (-15 points)</li>
+                <li>Utiliser un indice (-10 points)</li>
+            </ul>
+
+            <p class="subtitle">Score</p>
+            <p>Mode 1 : {{ score1 }}</p>
+            <p>Mode 2 : {{ score2 }}</p>
+            <p>Mode 3 : {{ score3 }}</p>
+
+            <p class="subtitle">Total</p>
+            <p>{{ total }} / 300</p>
+        </div>
+    </div>
+</main>
+
+<script>
+    const openBtn = document.getElementById('open-rules-btn');
+    const closeBtn = document.getElementById('close-rules-btn');
+    const modal = document.getElementById('rules-modal');
+
+    openBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+    closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+    });
+</script>
+{% endblock %}
