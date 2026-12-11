@@ -170,17 +170,27 @@ body {
  */
 
 .training-title {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
     font-size: 25px;
     text-align: center;
-
     color: white;
     font-weight: 700;
-
     text-shadow: 2px 2px 3px black;
-
     margin: 8px 0;
-
     border-bottom: 5px solid #ffdc00;
+}
+
+.training-icon {
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    pointer-events: none;
 }
 
 
@@ -190,23 +200,16 @@ body {
 
 .coin-counter {
     position: absolute;
-
     top: 20px;
     right: 20px;
-
     z-index: 5;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     gap: 12px;
-
     min-width: 135px;
     height: 50px;
-
     padding: 0 18px;
-
     background-color: #0b2d68;
     border: 1px solid #ffdc00;
     border-radius: 30px;
@@ -221,7 +224,6 @@ body {
 .coin-counter img {
     width: 25px;
     height: 25px;
-
     object-fit: contain;
 }
 
@@ -316,6 +318,12 @@ body {
     .training-title {
         font-size: 21px;
     }
+
+    .training-icon {
+    width: 40px;
+    height: 40px;
+    left: calc(100% + 8px);
+}
 }
 
 
