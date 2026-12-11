@@ -1,69 +1,117 @@
-# Pokédle — Jeu de devinettes Pokémon
+# Pokédle
 
-**Pokédle** est un site web développée sous **Symfony** inspirée du concept *Wordle* / *Pokédle*. L'objectif est de deviner un Pokémon mystère à travers différents modes de jeu interactifs, avec un système d'indices et d'économie basé sur les **Pokécoins**.
+Application web quotidienne de devinette autour de l'univers Pokémon, développée avec **Symfony** et **MariaDB** dans le cadre du BUT Informatique (IUT de Nevers).
+
+**Site en ligne :** [https://pokedle.alwaysdata.net]
 
 ---
 
-## Modes de jeu disponibles
+## Fonctionnalités et modes de jeu
 
-* **Mode Classique (`/classique`)** : Devinez le Pokémon mystère en comparant **7 attributs** (Type 1, Type 2, Habitat, Couleurs, Stade d'évolution, Hauteur et Poids). Un code couleur (Vert : exact, Jaune : partiel, Rouge : incorrect) et des flèches directionnelles (`↑` / `↓`) guident le joueur à chaque essai.
-* **Mode Carte (`/carte`)** : Identifiez le Pokémon à partir d'une carte officielle du JCC (TCGdex) fortement zoomée et floutée. L'illustration devient progressivement plus nette à chaque tentative (avec protection anti-triche intégrée).
-* **Système d'indices & Pokécoins** : Possibilité de dépenser **60 Pokécoins** en cours de partie pour débloquer un indice ciblé sur le Pokémon recherché.
-* **Autocomplétion dynamique** : Barre de recherche instantanée affichant les sprites et noms des Pokémon au fil de la saisie.
+Chaque jour, le joueur tente d'identifier les Pokémon mystères à travers trois modes complémentaires suivis en session :
+
+* **Accueil (`/`) :** présentation des modes de jeu et accès rapide aux défis du jour.
+* **Mode Classique (`/classique`) :** deviner le Pokémon du jour grâce aux indices comparatifs sur ses caractéristiques (types, génération, etc.) et à l'autocomplétion en base.
+* **Mode Carte (`/carte`) :** identifier le Pokémon à partir d'un aperçu de sa carte.
+* **Mode Silhouette (`/silhouette`) :** reconnaître le Pokémon uniquement à partir de son ombre.
+* **Tableau de résultats (`/resultat`) :** récapitulatif de la session quotidienne (`pokedle_run`), du nombre de modes réussis et du score cumulé.
 
 ---
 
 ## Stack technique
 
-* **Backend** : PHP 8.x, Symfony 7/8, Doctrine ORM
-* **Base de données** : MySQL 8.4 (WampServer)
-* **Frontend** : Twig, CSS3 (design pixel-art inspiré d'Unys), JavaScript Vanilla, Symfony UX Turbo
-* **API externe** : [TCGdex API](https://tcgdex.dev/) (importation automatisée des visuels de cartes Pokémon en français)
+* **Backend :** PHP 8.x, Symfony (Routing, Twig, Doctrine ORM / DBAL, AssetMapper)
+* **Frontend :** Twig, HTML5, CSS3, JavaScript (Importmap / AssetMapper)
+* **Base de données :** MariaDB 11.8 (catalogue de 307 Pokémon)
+* **Hébergement & CI/CD :** Alwaysdata (PHP + MariaDB) avec déploiement automatisé via **GitHub Actions**
+
+---
+
+## Structure du projet
+
+```text
+pokedle/
+├── .github/workflows/
+│   └── deploy.yml          # Pipeline de déploiement automatique vers Alwaysdata
+├── assets/                 # Feuilles de style CSS et scripts JS (AssetMapper)
+├── config/                 # Configuration Symfony, Doctrine et routes
+├── migrations/             # Migrations Doctrine de la base de données
+├── public/                 # Point d'entrée web (index.php) et assets compilés
+├── src/
+│   ├── Controller/         # HomeController, ClassiqueController, CarteController, SilhouetteController, ResultatController
+│   ├── Entity/             # Entités Doctrine (Pokemon, etc.)
+│   └── Repository/         # Requêtes personnalisées Doctrine
+└── templates/              # Vues Twig par mode de jeu
+```
 
 ---
 
 ## Installation en local
 
-1. **Cloner le dépôt**
+### Prérequis
+
+* PHP 8.2+ avec les extensions `pdo_mysql`, `intl`, `ctype`, `iconv`
+* Composer
+* MySQL ou MariaDB (WampServer, UwAmp, Laragon ou Docker)
+
+### Étapes d'installation
+
+1. **Cloner le dépôt :**
    ```bash
-   git clone https://github.com/nrouge212/pokedle.git
+   git clone [https://github.com/nrouge212/pokedle.git](https://github.com/nrouge212/pokedle.git)
    cd pokedle
    ```
 
-2. **Installer les dépendances PHP**
+2. **Installer les dépendances PHP :**
    ```bash
    composer install
    ```
 
-3. **Configurer la base de données locale**
-   Créez un fichier `.env.local` à la racine du projet et renseignez vos accès MySQL :
+3. **Configurer l'environnement local :**
+   Créer un fichier `.env.local` à la racine du projet (ignoré par Git) :
    ```dotenv
-   DATABASE_URL="mysql://root:@127.0.0.1:3306/pokedle_db?serverVersion=8.4.7&charset=utf8mb4"
+   APP_ENV=dev
+   APP_DEBUG=1
+   APP_SECRET=cle_locale_aleatoire
+   DATABASE_URL="mysql://root:@127.0.0.1:3306/pokedle?serverVersion=mariadb-11.8.10&charset=utf8mb4"
    ```
 
-4. **Créer la base et exécuter les migrations**
+4. **Initialiser la base de données :**
    ```bash
    php bin/console doctrine:database:create
    php bin/console doctrine:migrations:migrate
    ```
+   *(Importer ensuite le dump SQL contenant les 307 Pokémon si la table est vide.)*
 
-5. **Importer les visuels des cartes Pokémon (optionnel)**
+5. **Lancer le serveur de développement :**
    ```bash
-   php bin/console app:import-cards
+   symfony server:start
+   # ou : php -S 127.0.0.1:8000 -t public
    ```
-
-6. **Lancer le serveur de développement**
-   ```bash
-   php -d max_execution_time=120 -S 127.0.0.1:9000 -t public
-   ```
-   Rendez-vous ensuite sur `http://127.0.0.1:9000/`.
+   L'application est accessible sur `http://127.0.0.1:8000`.
 
 ---
 
-## Structure principale du projet
+## Déploiement continu (Alwaysdata)
 
-* `src/Controller/HomeController.php` : Page d'accueil et sélection des modes.
-* `src/Controller/ClassicGameController.php` : Logique de comparaison des 7 attributs, autocomplétion et gestion des indices du mode Classique.
-* `src/Controller/CardGameController.php` : Gestion du flou/zoom progressif, de l'anti-triche et des indices du mode Carte.
-* `src/Command/ImportPokemonCardsCommand.php` : Commande console pour récupérer les illustrations de cartes depuis TCGdex.
-* `templates/` & `public/css/` : Vues Twig et feuilles de style pixel-art dédiées.
+Le projet est hébergé sur **Alwaysdata** avec le répertoire racine pointant vers `/home/pokedle/www/pokedle/public`.
+
+À chaque `push` ou fusion sur la branche `main`, le workflow `.github/workflows/deploy.yml` se connecte en SSH au serveur et exécute automatiquement :
+
+```bash
+git pull origin main
+COMPOSER_MEMORY_LIMIT=-1 composer install --no-dev --optimize-autoloader
+php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
+php bin/console asset-map:compile
+php bin/console cache:clear --env=prod
+```
+
+Le fichier `.env.local` de production reste stocké uniquement sur le serveur Alwaysdata afin de préserver les identifiants de base de données et la clé `APP_SECRET`.
+
+---
+
+## Équipe
+
+* **Noha Rougé** (`@nrouge212`)
+* **Léo Masuyer**
+* **Enzo Pereira**
