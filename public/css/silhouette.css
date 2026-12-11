@@ -1,292 +1,296 @@
-/*   POLICE ET REINITIALISATION*/
-
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
 
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
+    font-family: 'Pixelify Sans', sans-serif;
 }
 
 html,
 body {
-    margin: 0;
+    width: 100%;
     min-height: 100%;
 }
 
 body {
-    font-family: 'Press Start 2P', monospace;
-    background: #1b6ca8 url('../images/fond-pokedle.png') center / cover no-repeat fixed;
+    overflow-x: hidden;
+    background: #1b6ca8 url('../images/fond-pokedle.png') center center / cover no-repeat fixed;
     color: #ffffff;
     min-height: 100vh;
-    overflow-x: hidden;
-    overflow-y: auto;
 }
 
-
-/* ==============================
-   ECRAN PRINCIPAL
-============================== */
-
 .pokedle-screen {
+    position: relative;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 12px 20px 110px;
     min-height: 100vh;
-    width: 100%;
-    padding: 20px 25px 35px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    position: relative;
-    overflow: visible;
 }
 
-
-/* ==============================
-   COMPTEUR DE PIECES
-============================== */
-
-.coins-badge {
-    position: absolute;
-    top: 1.2rem;
-    right: 1.5rem;
-    z-index: 3;
-
-    background-color: #092968;
-    border: 2px solid #ffdc00;
-    border-radius: 999px;
-
-    padding: 0.55rem 1rem;
-
+/* Compteur de pièces */
+.coin-counter {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 15;
     display: flex;
+    justify-content: center;
     align-items: center;
-    gap: 0.6rem;
-
-    font-size: 0.85rem;
+    gap: 12px;
+    min-width: 135px;
+    height: 50px;
+    padding: 0 18px;
+    background-color: #0b2d68;
+    border: 2px solid #ffdc00;
+    border-radius: 30px;
 }
 
-.coins-badge img,
+.coin-counter span {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.coin-counter img,
 .modal-coins-pill img,
 .hint-cost img {
-    width: 22px;
-    height: 22px;
+    width: 25px;
+    height: 25px;
     object-fit: contain;
 }
 
+/* Bouton retour */
+.back-button {
+    position: fixed;
+    top: 20px;
+    left: 15px;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    background-color: #0b2d68;
+    border: 2px solid #ffdc00;
+    border-radius: 30px;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
 
-/* ==============================
-   EN-TETE
-============================== */
+.back-button:hover {
+    background-color: #061b42;
+    transform: scale(1.04);
+}
 
+/* Boutons Classement et Mon compte : CSS identique à Classique */
+.secondary-buttons {
+    position: fixed;
+    bottom: 25px;
+    left: 15px;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.secondary-button {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    min-width: 195px;
+    height: 46px;
+    padding: 0 20px;
+    background-color: #0b2d68;
+    border: 2px solid #ffdc00;
+    border-radius: 30px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.secondary-button:hover {
+    background-color: #061b42;
+    transform: scale(1.04);
+}
+
+.secondary-button:active {
+    transform: scale(0.98);
+}
+
+/* En-tête */
 .pokedle-header {
-    width: 100%;
-    max-width: 1200px;
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 18px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 14px;
 }
 
 .pokedle-logo-img {
-    width: 420px;
-    max-width: 85vw;
+    width: 300px;
+    max-width: 65vw;
+    height: auto;
+    max-height: 115px;
     object-fit: contain;
 }
 
-
-/* ==============================
-   NAVIGATION ENTRE LES MODES
-============================== */
-
+/* Navigation */
 .mode-toolbar {
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1.2rem;
-    max-width: 100%;
+    gap: 14px;
 }
 
 .circle-btn {
-    width: 50px;
-    height: 50px;
-    flex-shrink: 0;
-
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    font-family: inherit;
-    font-size: 1.2rem;
-
+    font-size: 22px;
+    font-weight: 700;
     cursor: pointer;
-
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.circle-btn:hover {
+    transform: scale(1.06);
 }
 
 .help-btn {
-    background-color: #e5e7eb;
-    color: #111111;
-    border: 3px solid #111111;
+    background-color: #eeeeee;
+    color: #0b2d68;
+    border: 2px solid #ffdc00;
 }
 
 .hint-btn {
-    background-color: #092968;
+    background-color: #0b2d68;
     color: #ffdc00;
-    border: 3px solid #ffdc00;
+    border: 2px solid #ffdc00;
 }
 
 .mode-pill-group {
-    background-color: #092968;
-    border: 2px solid #1e40af;
-    border-radius: 999px;
-
-    padding: 0.35rem 1.2rem;
-
+    background-color: #0b2d68;
+    border: 2px solid #ffdc00;
+    border-radius: 30px;
+    padding: 5px 14px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 1.6rem;
-    flex-wrap: wrap;
+    gap: 18px;
 }
 
 .mode-circle {
-    width: 54px;
-    height: 54px;
-    flex-shrink: 0;
-
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    background-color: #092968;
-    border: 3px solid #ffdc00;
-
+    background-color: #0b2d68;
+    border: 2px solid #ffdc00;
     color: #ffffff;
     text-decoration: none;
-
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
 
-    font-size: 1.2rem;
+.mode-circle:hover {
+    transform: scale(1.06);
+    background-color: #061b42;
+}
+
+.mode-circle img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
 }
 
 .mode-circle.active {
     background-color: #ffdc00;
-    border-color: #111111;
-    color: #ffffff;
+    border-color: #0b2d68;
+    color: #0b2d68;
 }
 
-
-/* ==============================
-   INDICE ACTIF
-============================== */
-
+/* Indice actif */
 .active-hint-banner {
     position: relative;
     z-index: 2;
-
-    align-self: center;
-
-    background-color: #092968;
-    border: 3px solid #ffdc00;
-    border-radius: 14px;
-
-    padding: 0.7rem 1.2rem;
-
-    font-size: 0.75rem;
+    background-color: #0b2d68;
+    border: 2px solid #ffdc00;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 18px;
+    font-weight: 700;
     color: #ffdc00;
-
+    margin-bottom: 12px;
     text-align: center;
-    line-height: 1.7;
-    margin-top: 1rem;
-    max-width: 100%;
 }
 
-
-/* ==============================
-   ZONE DE JEU
-============================== */
-
+/* Zone de jeu */
 .silhouette-game {
+    position: relative;
+    z-index: 2;
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 18px;
+    gap: 14px;
     flex: 1;
 }
 
-.game-title {
-    font-size: 1.2rem;
-    text-align: center;
-    margin: 0 0 1rem;
-
-    text-shadow: 3px 3px 0 #092968;
-}
-
-.game-description {
-    font-size: 0.7rem;
-    text-align: center;
-    line-height: 1.7;
-
-    margin: 0 0 1.5rem;
-
-    text-shadow: 2px 2px 0 #092968;
-}
-
-
-/* ==============================
-   SILHOUETTE POKEMON
-============================== */
-
 .showcase-card {
-    width: 230px;
-    height: 230px;
+    width: 195px;
+    height: 225px;
+    border-radius: 24px;
+    border: 3px solid #ffdc00;
     display: flex;
-    justify-content: center;
     align-items: center;
-    background: rgba(255, 255, 255, 0.94);
-    border: 5px solid #173c70;
-    border-radius: 25px;
-    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2);
-    overflow: hidden;
+    justify-content: center;
+    padding: 12px;
     flex-shrink: 0;
 }
 
 .silhouette-card {
-    background-color: #092968;
-    border: 3px solid #ffdc00;
+    background-color: #0b2d68;
 }
 
 .pokemon-sprite {
-    width: 190px;
-    height: 190px;
-
+    width: 165px;
+    height: 165px;
     object-fit: contain;
     image-rendering: pixelated;
-
     filter: brightness(0) saturate(100%);
 }
 
-
-/* ==============================
-   MESSAGES
-============================== */
-
+/* Messages */
 .game-messages {
-    min-height: 55px;
-
+    min-height: 42px;
     display: flex;
     align-items: center;
     justify-content: center;
-
-    margin-top: 0.8rem;
+    margin-top: 4px;
 }
 
 .success-message,
 .error-message {
-    padding: 0.7rem 1.2rem;
+    padding: 8px 18px;
     border: 2px solid #ffdc00;
-    border-radius: 999px;
-
-    font-size: 0.65rem;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: 700;
     text-align: center;
-    line-height: 1.6;
 }
 
 .success-message {
@@ -299,308 +303,187 @@ body {
     color: #ffffff;
 }
 
-
-/* ==============================
-   BARRE DE RECHERCHE
-============================== */
-
+/* Recherche */
 .search-section {
     position: relative;
-    z-index: 20;
-
+    z-index: 25;
+    width: 100%;
     display: flex;
     justify-content: center;
-
-    width: 100%;
-
-    margin: 1.4rem 0;
+    margin: 12px 0 16px;
 }
 
 .search-wrapper {
     position: relative;
     width: 100%;
-    max-width: 500px;
+    max-width: 460px;
 }
 
 .search-wrapper input {
     width: 100%;
-    height: 50px;
-
-    border-radius: 999px;
+    height: 48px;
+    border-radius: 30px;
     border: none;
-
-    padding: 0 1.4rem;
-
-    font-family: inherit;
-    font-size: 0.8rem;
-
-    color: #111111;
+    padding: 0 22px;
+    font-size: 18px;
+    color: #0b2d68;
     background-color: #ffffff;
-
     outline: none;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
 }
 
 .search-wrapper input:focus {
     outline: 3px solid #ffdc00;
 }
 
-.search-wrapper input::placeholder {
-    color: #777777;
-    opacity: 1;
-}
-
-
-/* ==============================
-   AUTOCOMPLETION
-============================== */
-
+/* Autocomplétion */
 .autocomplete-dropdown {
     position: absolute;
-
-    top: 58px;
+    top: 56px;
     left: 0;
     right: 0;
-
     background-color: #ffffff;
     border-radius: 22px;
-
-    padding: 0.6rem;
-
+    padding: 8px;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-
-    z-index: 20;
-
+    gap: 6px;
+    z-index: 30;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-
     max-height: 300px;
     overflow-y: auto;
 }
 
-.autocomplete-dropdown.hidden {
-    display: none;
-}
-
 .autocomplete-item {
-    background-color: #8c8c8c;
+    background-color: #0b2d68;
     color: #ffffff;
-
-    border-radius: 999px;
-    padding: 0.45rem 1.2rem;
-
+    border: 2px solid #ffdc00;
+    border-radius: 30px;
+    padding: 6px 18px;
     display: flex;
     align-items: center;
-    gap: 1.2rem;
-
+    gap: 16px;
     cursor: pointer;
-
-    font-family: inherit;
-    font-size: 0.65rem;
-
-    transition: background-color 0.2s ease;
+    font-size: 19px;
+    font-weight: 700;
 }
 
 .autocomplete-item:hover {
-    background-color: #6b7280;
+    background-color: #061b42;
 }
 
 .autocomplete-item img {
-    width: 44px;
-    height: 44px;
-
+    width: 42px;
+    height: 42px;
     object-fit: contain;
     image-rendering: pixelated;
 }
 
-.autocomplete-item span {
-    color: #ffffff;
-}
-
-
-/* ==============================
-   ZONE INFERIEURE
-============================== */
-
-.bottom-area {
-    width: 100%;
-    margin-top: 25px;
-    padding-bottom: 10px;
-    display: flex;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.side-nav-buttons {
-    position: absolute;
-    left: 15px;
-    bottom: 15px;
-
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    z-index: 2;
-}
-
-.navy-pill-btn {
-    background-color: #092968;
-    border: 2px solid #ffdc00;
-
-    color: #ffffff;
-    text-decoration: none;
-
-    border-radius: 999px;
-    padding: 0.65rem 1.4rem;
-
-    font-size: 0.65rem;
-    text-align: center;
-}
-
-
-/* ==============================
-   FENETRES MODALES
-============================== */
-
+/* Fenêtres modales */
 .pokedle-modal {
     position: fixed;
     inset: 0;
-
     background-color: rgba(0, 0, 0, 0.65);
-
     display: flex;
     align-items: center;
     justify-content: center;
-
-    z-index: 50;
-    padding: 1rem;
-
+    z-index: 100;
+    padding: 16px;
     overflow-y: auto;
 }
 
 .modal-box {
     position: relative;
-
-    background-color: #092968;
-    border: 6px solid #ffdc00;
-    border-radius: 22px;
-
-    padding: 1.8rem 2rem;
-
+    background-color: #0b2d68;
+    border: 4px solid #ffdc00;
+    border-radius: 24px;
+    padding: 26px 30px;
     color: #ffffff;
-    max-height: calc(100vh - 2rem);
-    overflow-y: auto;
 }
 
 .modal-about-box {
-    max-width: 680px;
+    max-width: 640px;
     width: 100%;
-
-    font-size: 0.68rem;
-    line-height: 1.8;
-}
-
-.modal-about-box p {
-    margin: 0.8rem 0;
+    font-size: 17px;
+    line-height: 1.5;
 }
 
 .modal-heading {
-    margin-top: 0;
-    margin-bottom: 1.2rem;
-
-    font-size: 1.15rem;
-
+    margin-bottom: 14px;
+    font-size: 28px;
     display: inline-block;
-    border-bottom: 4px solid #ffffff;
-
-    padding-bottom: 0.4rem;
+    border-bottom: 3px solid #ffdc00;
+    padding-bottom: 4px;
 }
 
 .modal-subheading {
-    font-size: 1rem;
-    margin-bottom: 0.5rem;
-}
-
-.modal-list {
-    list-style: none;
-    padding-left: 0;
-    margin: 0.6rem 0;
+    font-size: 22px;
+    margin-bottom: 8px;
 }
 
 .modal-divider {
     border: none;
-    border-top: 4px solid #ffffff;
-    margin: 1.2rem 0;
+    border-top: 2px solid #ffdc00;
+    margin: 14px 0;
 }
 
 .modal-close {
     position: absolute;
-    top: 1rem;
-    right: 1.2rem;
-
+    top: 14px;
+    right: 18px;
     background: none;
     border: none;
-
     color: #ef4444;
-    font-family: inherit;
-    font-size: 1.2rem;
-
+    font-size: 28px;
+    font-weight: 700;
     cursor: pointer;
 }
 
 .modal-hint-box {
-    max-width: 480px;
+    max-width: 440px;
     width: 100%;
-
     text-align: center;
-    padding-top: 2.8rem;
+    padding-top: 48px;
 }
 
 .modal-coins-pill {
     position: absolute;
-    top: 0.9rem;
-    right: 3.6rem;
-
+    top: 14px;
+    right: 54px;
     border: 2px solid #ffdc00;
-    border-radius: 999px;
-
-    padding: 0.4rem 0.9rem;
-
-    font-size: 0.72rem;
-
+    border-radius: 30px;
+    padding: 5px 14px;
+    font-size: 18px;
+    font-weight: 700;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 8px;
 }
 
 .hint-question {
-    font-size: 0.85rem;
-    line-height: 1.7;
-    margin: 1rem 0;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 14px 0;
 }
 
 .hint-cost {
-    font-size: 0.8rem;
-
+    font-size: 20px;
+    font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-
-    margin-bottom: 1.5rem;
+    gap: 8px;
+    margin-bottom: 20px;
 }
 
 .validate-hint-btn {
     background-color: #ffdc00;
-    color: #111111;
-
+    color: #0b2d68;
     border: none;
-    border-radius: 999px;
-
-    padding: 0.85rem 2rem;
-
-    font-family: inherit;
-    font-size: 0.8rem;
-
+    border-radius: 30px;
+    padding: 12px 32px;
+    font-size: 20px;
+    font-weight: 700;
     cursor: pointer;
 }
 
@@ -611,126 +494,122 @@ body {
 
 .hint-error {
     color: #ff7777;
-    font-size: 0.65rem;
-    margin-top: 1rem;
-    line-height: 1.6;
+    font-size: 16px;
+    margin-top: 12px;
 }
 
 .hidden {
     display: none !important;
 }
 
-
-/* ==============================
-   ECRANS MOYENS
-============================== */
-
+/* Responsive */
 @media (max-width: 900px) {
-
-    .coins-badge {
-        position: relative;
-        top: auto;
-        right: auto;
-        align-self: flex-end;
-        margin-bottom: 10px;
+    .coin-counter {
+        top: 12px;
+        right: 12px;
+        min-width: 100px;
+        height: 42px;
     }
 
-    .pokedle-header {
-        margin-bottom: 15px;
+    .back-button {
+        top: 12px;
+        left: 12px;
+        padding: 8px 14px;
+        font-size: 15px;
     }
 
-    .pokedle-logo-img {
-        width: 340px;
+    .secondary-buttons {
+        bottom: 12px;
+        left: 12px;
     }
 
-    .mode-toolbar {
-        gap: 0.7rem;
-    }
-
-    .mode-pill-group {
-        gap: 1rem;
-    }
-
-    .side-nav-buttons {
-        position: static;
-        align-self: flex-start;
-        margin-top: 15px;
+    .secondary-button {
+        min-width: 155px;
+        height: 38px;
+        font-size: 15px;
     }
 }
 
-
-/* ==============================
-   PETITES FENETRES EN HAUTEUR
-============================== */
-
-@media (max-height: 850px) {
-
+@media (max-width: 600px) {
     .pokedle-screen {
-        padding-top: 12px;
-        padding-bottom: 20px;
-    }
-
-    .pokedle-header {
-        gap: 12px;
-        margin-bottom: 12px;
+        padding: 75px 14px 110px;
     }
 
     .pokedle-logo-img {
-        width: 300px;
+        width: 240px;
     }
 
-    .silhouette-game {
-        gap: 12px;
+    .mode-toolbar {
+        gap: 8px;
+    }
+
+    .mode-pill-group {
+        gap: 8px;
+        padding: 5px 9px;
+    }
+
+    .mode-circle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .mode-circle img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .circle-btn {
+        width: 40px;
+        height: 40px;
     }
 
     .showcase-card {
-        width: 190px;
+        width: 175px;
         height: 190px;
     }
 
     .pokemon-sprite {
-        width: 155px;
-        height: 155px;
+        width: 145px;
+        height: 145px;
     }
 
-    .search-section {
-        margin: 0.7rem 0;
+    .search-wrapper input {
+        font-size: 15px;
     }
 
-    .bottom-area {
-        margin-top: 12px;
+    .secondary-button {
+        min-width: 135px;
+        font-size: 14px;
+    }
+
+    .modal-about-box {
+        font-size: 15px;
+        padding: 22px 18px;
+    }
+
+    .modal-heading {
+        font-size: 23px;
+    }
+
+    .hint-question {
+        font-size: 19px;
     }
 }
 
-@media (max-height: 650px) {
-
+@media (max-height: 700px) and (min-width: 601px) {
     .pokedle-screen {
         padding-top: 8px;
-        padding-bottom: 15px;
-    }
-
-    .pokedle-header {
-        gap: 8px;
-        margin-bottom: 8px;
+        padding-bottom: 100px;
     }
 
     .pokedle-logo-img {
-        width: 220px;
+        width: 240px;
+        max-height: 85px;
     }
 
-    .circle-btn {
-        width: 40px;
-        height: 40px;
-    }
-
-    .mode-circle {
-        width: 42px;
-        height: 42px;
-    }
-
-    .mode-pill-group {
-        gap: 0.7rem;
-        padding: 0.25rem 0.7rem;
+    .pokedle-header {
+        gap: 7px;
+        margin-bottom: 8px;
     }
 
     .silhouette-game {
@@ -738,194 +617,20 @@ body {
     }
 
     .showcase-card {
-        width: 150px;
-        height: 150px;
+        width: 155px;
+        height: 165px;
     }
 
     .pokemon-sprite {
-        width: 120px;
-        height: 120px;
+        width: 125px;
+        height: 125px;
     }
 
     .game-messages {
-        min-height: 35px;
-        margin-top: 0;
+        min-height: 30px;
     }
 
     .search-section {
-        margin: 0.4rem 0;
-    }
-
-    .search-wrapper input {
-        height: 42px;
-    }
-
-    .bottom-area {
-        margin-top: 8px;
-    }
-
-    .side-nav-buttons {
-        gap: 0.4rem;
-    }
-
-    .navy-pill-btn {
-        padding: 0.5rem 1rem;
-        font-size: 0.55rem;
-    }
-}
-
-
-/* ==============================
-   TABLETTES ET MOBILES
-============================== */
-
-@media (max-width: 700px) {
-
-    .pokedle-screen {
-        padding: 1rem 1rem 2rem;
-    }
-
-    .pokedle-logo-img {
-        width: 280px;
-    }
-
-    .coins-badge {
-        top: auto;
-        right: auto;
-        padding: 0.4rem 0.7rem;
-        font-size: 0.65rem;
-    }
-
-    .coins-badge img {
-        width: 18px;
-        height: 18px;
-    }
-
-    .mode-toolbar {
-        gap: 0.5rem;
-    }
-
-    .circle-btn {
-        width: 40px;
-        height: 40px;
-        font-size: 0.9rem;
-    }
-
-    .mode-pill-group {
-        gap: 0.7rem;
-        padding: 0.3rem 0.7rem;
-    }
-
-    .mode-circle {
-        width: 42px;
-        height: 42px;
-        font-size: 0.9rem;
-    }
-
-    .game-title {
-        font-size: 0.9rem;
-    }
-
-    .game-description {
-        font-size: 0.55rem;
-        max-width: 350px;
-    }
-
-    .showcase-card {
-        width: 190px;
-        height: 205px;
-    }
-
-    .pokemon-sprite {
-        width: 155px;
-        height: 155px;
-    }
-
-    .search-wrapper {
-        max-width: 450px;
-    }
-
-    .search-wrapper input {
-        font-size: 0.6rem;
-        padding: 0 1rem;
-    }
-
-    .autocomplete-item {
-        font-size: 0.55rem;
-    }
-
-    .autocomplete-item img {
-        width: 36px;
-        height: 36px;
-    }
-
-    .side-nav-buttons {
-        position: static;
-        align-self: flex-start;
-    }
-
-    .navy-pill-btn {
-        font-size: 0.55rem;
-    }
-
-    .modal-about-box {
-        font-size: 0.55rem;
-        padding: 1.5rem 1rem;
-    }
-
-    .modal-heading {
-        font-size: 0.9rem;
-    }
-
-    .modal-subheading {
-        font-size: 0.75rem;
-    }
-
-    .active-hint-banner {
-        font-size: 0.55rem;
-        line-height: 1.7;
-    }
-}
-
-
-/* ==============================
-   TRES PETITS ECRANS
-============================== */
-
-@media (max-width: 400px) {
-
-    .pokedle-logo-img {
-        width: 220px;
-    }
-
-    .mode-toolbar {
-        gap: 0.35rem;
-    }
-
-    .mode-pill-group {
-        gap: 0.4rem;
-        padding: 0.25rem 0.45rem;
-    }
-
-    .mode-circle {
-        width: 36px;
-        height: 36px;
-    }
-
-    .circle-btn {
-        width: 36px;
-        height: 36px;
-    }
-
-    .game-title {
-        font-size: 0.75rem;
-    }
-
-    .game-description {
-        font-size: 0.48rem;
-    }
-
-    .coins-badge {
-        font-size: 0.55rem;
+        margin: 5px 0;
     }
 }

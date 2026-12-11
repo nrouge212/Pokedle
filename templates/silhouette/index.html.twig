@@ -7,7 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/silhouette.css') }}">
 {% endblock %}
@@ -16,10 +16,15 @@
 
 <div class="pokedle-screen">
 
+    <!-- Bouton retour -->
+    <a href="{{ path('app_home') }}" class="back-button">
+        ← Retour
+    </a>
+
     <!-- Compteur de pièces -->
-    <div class="coins-badge">
+    <div class="coin-counter">
         <span>{{ coins }}</span>
-        <img src="{{ asset('images/coin.png') }}" alt="Pièce">
+        <img src="{{ asset('images/coin.png') }}" alt="Pièces">
     </div>
 
     <!-- En-tête -->
@@ -55,13 +60,13 @@
                 <a href="{{ path('app_game_card') }}"
                    class="mode-circle"
                    title="Mode Carte">
-                    🃏
+                    <img src="{{ asset('images/icon-card.png') }}" alt="Mode Carte">
                 </a>
 
                 <a href="{{ path('app_silhouette') }}"
                    class="mode-circle active"
                    title="Mode Silhouette">
-                    👤
+                    <img src="{{ asset('images/icon-silhouette.png') }}" alt="Mode Silhouette">
                 </a>
 
             </div>
@@ -90,7 +95,6 @@
     <main class="silhouette-game">
 
         <div class="showcase-card silhouette-card">
-
             {% if pokemon.image starts with 'http' %}
                 <img
                     src="{{ pokemon.image }}"
@@ -104,24 +108,17 @@
                     class="pokemon-sprite"
                 >
             {% endif %}
-
         </div>
 
         <!-- Messages -->
         <div class="game-messages">
-
             {% for message in app.flashes('success') %}
-                <div class="success-message">
-                    {{ message }}
-                </div>
+                <div class="success-message">{{ message }}</div>
             {% endfor %}
 
             {% for message in app.flashes('error') %}
-                <div class="error-message">
-                    {{ message }}
-                </div>
+                <div class="error-message">{{ message }}</div>
             {% endfor %}
-
         </div>
 
         <!-- Barre de recherche -->
@@ -133,7 +130,6 @@
                 id="guess-form"
                 class="search-wrapper"
             >
-
                 <input
                     type="text"
                     id="pokemon-search"
@@ -143,26 +139,18 @@
                     required
                 >
 
-                <div
-                    id="autocomplete-list"
-                    class="autocomplete-dropdown hidden"
-                ></div>
-
+                <div id="autocomplete-list" class="autocomplete-dropdown hidden"></div>
             </form>
 
         </section>
 
     </main>
 
-    <!-- Zone inférieure -->
-    <section class="bottom-area">
-
-        <div class="side-nav-buttons">
-            <a href="#" class="navy-pill-btn">Classement</a>
-            <a href="#" class="navy-pill-btn">Mon Compte</a>
-        </div>
-
-    </section>
+    <!-- Boutons secondaires : même mise en forme que Classique -->
+    <div class="secondary-buttons">
+        <a href="#" class="secondary-button">Classement 🏆</a>
+        <a href="#" class="secondary-button">Mon compte</a>
+    </div>
 
 </div>
 
@@ -171,9 +159,7 @@
 
     <div class="modal-box modal-about-box">
 
-        <button type="button" class="modal-close" data-close-modal>
-            X
-        </button>
+        <button type="button" class="modal-close" data-close-modal>X</button>
 
         <h2 class="modal-heading">À propos</h2>
 
@@ -211,13 +197,11 @@
 
     <div class="modal-box modal-hint-box">
 
-        <button type="button" class="modal-close" data-close-modal>
-            X
-        </button>
+        <button type="button" class="modal-close" data-close-modal>X</button>
 
         <div class="modal-coins-pill">
             {{ coins }}
-            <img src="{{ asset('images/coin.png') }}" alt="Pièce">
+            <img src="{{ asset('images/coin.png') }}" alt="Pièces">
         </div>
 
         {% if unlocked_hint %}
@@ -232,17 +216,14 @@
 
         {% else %}
 
-            <p class="hint-question">
-                Voulez-vous un indice ?
-            </p>
+            <p class="hint-question">Voulez-vous un indice ?</p>
 
             <p class="hint-cost">
                 Coût = 60
-                <img src="{{ asset('images/coin.png') }}" alt="Pièce">
+                <img src="{{ asset('images/coin.png') }}" alt="Pièces">
             </p>
 
             <form method="post" action="{{ path('app_silhouette_hint') }}">
-
                 <button
                     type="submit"
                     class="validate-hint-btn"
@@ -250,13 +231,10 @@
                 >
                     Valider
                 </button>
-
             </form>
 
             {% if coins < 60 %}
-                <p class="hint-error">
-                    Tu n'as pas assez de pièces !
-                </p>
+                <p class="hint-error">Tu n'as pas assez de pièces !</p>
             {% endif %}
 
         {% endif %}
@@ -267,14 +245,12 @@
 
 <!-- JavaScript -->
 <script>
-    // Liste des Pokémon transmise par le contrôleur
     const pokemons = {{ pokemons_json|json_encode|raw }};
 
     const searchInput = document.getElementById('pokemon-search');
     const dropdown = document.getElementById('autocomplete-list');
     const guessForm = document.getElementById('guess-form');
 
-    // Autocomplétion
     searchInput.addEventListener('input', () => {
 
         const query = searchInput.value.trim().toLowerCase();
@@ -286,7 +262,6 @@
             return;
         }
 
-        // Affiche les Pokémon dont le nom commence par les lettres saisies
         const matches = pokemons
             .filter(pokemon =>
                 pokemon.name.toLowerCase().startsWith(query)
@@ -319,7 +294,6 @@
             item.appendChild(img);
             item.appendChild(name);
 
-            // Sélection d'une suggestion
             item.addEventListener('click', () => {
                 searchInput.value = pokemon.name;
                 dropdown.classList.add('hidden');
@@ -332,50 +306,34 @@
         dropdown.classList.remove('hidden');
     });
 
-    // Fermer la liste en cliquant à l'extérieur
     document.addEventListener('click', event => {
         if (!guessForm.contains(event.target)) {
             dropdown.classList.add('hidden');
         }
     });
 
-    // Ouverture des fenêtres modales
     document.querySelectorAll('[data-open-modal]').forEach(button => {
-
         button.addEventListener('click', () => {
-
-            const modal = document.getElementById(
-                button.dataset.openModal
-            );
+            const modal = document.getElementById(button.dataset.openModal);
 
             if (modal) {
                 modal.classList.remove('hidden');
             }
-
         });
-
     });
 
-    // Fermeture des fenêtres modales
     document.querySelectorAll('[data-close-modal]').forEach(button => {
-
         button.addEventListener('click', () => {
             button.closest('.pokedle-modal').classList.add('hidden');
         });
-
     });
 
-    // Fermeture en cliquant à l'extérieur de la fenêtre
     document.querySelectorAll('.pokedle-modal').forEach(modal => {
-
         modal.addEventListener('click', event => {
-
             if (event.target === modal) {
                 modal.classList.add('hidden');
             }
-
         });
-
     });
 </script>
 
