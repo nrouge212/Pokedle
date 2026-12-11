@@ -13,7 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class CardGameController extends AbstractController
 {
-    #[Route('/carte', name: 'app_card_game', methods: ['GET', 'POST'])]
+    #[Route('/carte', name: 'app_game_card', methods: ['GET', 'POST'])]
     public function index(
         Request $request,
         PokemonRepository $pokemonRepository,
