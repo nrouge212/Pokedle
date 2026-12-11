@@ -15,8 +15,8 @@ jobs:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script_stop: true
           script: |
+            set -e
             cd ~/www/pokedle
             git pull origin main
             COMPOSER_MEMORY_LIMIT=-1 composer install --no-dev --optimize-autoloader
