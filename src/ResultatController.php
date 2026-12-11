@@ -9,7 +9,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class ResultatController extends AbstractController
 {
-    #[Route('/resultat', name: 'app_resultat')]
+    #[Route('/resultat', name: 'app_resultat', methods: ['GET'])]
     public function index(Request $request): Response
     {
         $session = $request->getSession();
@@ -19,14 +19,14 @@ final class ResultatController extends AbstractController
             'silhouette' => ['done' => false, 'score' => 0],
         ]);
 
-        $score1 = $run['classic']['score'];
-        $score2 = $run['card']['score'];
-        $score3 = $run['silhouette']['score'];
+        $score1 = (int) ($run['classic']['score'] ?? 0);
+        $score2 = (int) ($run['card']['score'] ?? 0);
+        $score3 = (int) ($run['silhouette']['score'] ?? 0);
         $total = $score1 + $score2 + $score3;
 
-        $modesReussis = ($run['classic']['done'] ? 1 : 0)
-            + ($run['card']['done'] ? 1 : 0)
-            + ($run['silhouette']['done'] ? 1 : 0);
+        $modesReussis = (!empty($run['classic']['done']) ? 1 : 0)
+            + (!empty($run['card']['done']) ? 1 : 0)
+            + (!empty($run['silhouette']['done']) ? 1 : 0);
 
         return $this->render('resultat/index.html.twig', [
             'run' => $run,
