@@ -47,7 +47,7 @@ class SilhouetteController extends AbstractController
             $session->set('silhouette_pokemon_id', $pokemon->getId());
             $session->remove('silhouette_hint');
         }
-        $won = false;
+
         // Vérification de la réponse
         if ($request->isMethod('POST')) {
             $answer = trim((string) $request->request->get('answer', ''));
@@ -56,7 +56,16 @@ class SilhouetteController extends AbstractController
                 $answer !== ''
                 && mb_strtolower($answer) === mb_strtolower($pokemon->getName() ?? '')
             ) {
-                // Bonne réponse : nouveau Pokémon
+                // Marque la victoire pour afficher le bouton vers les résultats
+                $session->set('silhouette_won', true);
+
+                if ($session->has('pokedle_run')) {
+                    $run = $session->get('pokedle_run');
+                    $run['silhouette']['done'] = true;
+                    $session->set('pokedle_run', $run);
+                }
+
+                // Passe au Pokémon suivant
                 $nextPokemon = $pokemonRepository->findRandomWithImage(
                     $pokemon->getId()
                 );
@@ -69,6 +78,13 @@ class SilhouetteController extends AbstractController
                 $this->addFlash('success', 'Bonne réponse ! Bien joué !');
 
                 return $this->redirectToRoute('app_silhouette');
+            }
+
+            if ($session->has('pokedle_run')) {
+                $run = $session->get('pokedle_run');
+                $run['silhouette']['attempts'] = ($run['silhouette']['attempts'] ?? 0) + 1;
+                $run['silhouette']['score'] = max(0, ($run['silhouette']['score'] ?? 100) - 15);
+                $session->set('pokedle_run', $run);
             }
 
             $this->addFlash('error', 'Mauvaise réponse ! Réessaie.');
@@ -85,14 +101,24 @@ class SilhouetteController extends AbstractController
             $allPokemons
         );
 
+        $won = (bool) $session->get('silhouette_won', false);
+
         return $this->render('silhouette/index.html.twig', [
             'pokemon' => $pokemon,
             'coins' => $this->getCurrentCoins($session),
             'unlocked_hint' => $session->get('silhouette_hint'),
             'pokemons_json' => $pokemonsJson,
+            'won' => $won,
         ]);
     }
-    
+
+    #[Route('/silhouette/resultat', name: 'app_silhouette_finish', methods: ['GET'])]
+    public function finishToResult(SessionInterface $session): Response
+    {
+        $session->remove('silhouette_won');
+
+        return $this->redirectToRoute('app_resultat');
+    }
 
     #[Route('/silhouette/indice', name: 'app_silhouette_hint', methods: ['POST'])]
     public function buyHint(
@@ -113,6 +139,13 @@ class SilhouetteController extends AbstractController
             && $coins >= $cost
         ) {
             $this->deductCoins($session, $entityManager, $cost);
+
+            if ($session->has('pokedle_run')) {
+                $run = $session->get('pokedle_run');
+                $run['silhouette']['hints'] = ($run['silhouette']['hints'] ?? 0) + 1;
+                $run['silhouette']['score'] = max(0, ($run['silhouette']['score'] ?? 100) - 10);
+                $session->set('pokedle_run', $run);
+            }
 
             $types = $this->extractTypeNames($pokemon);
 
@@ -136,6 +169,7 @@ class SilhouetteController extends AbstractController
     {
         $session->remove('silhouette_pokemon_id');
         $session->remove('silhouette_hint');
+        $session->remove('silhouette_won');
 
         return $this->redirectToRoute('app_silhouette');
     }
