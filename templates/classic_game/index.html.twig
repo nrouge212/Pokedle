@@ -4,20 +4,23 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/classic.css') }}">
 {% endblock %}
 
 {% block body %}
+<div class="coin-counter">
+    <span>{{ coins }}</span>
+    <img src="{{ asset('images/coin.png') }}" alt="Pièce">
+</div>
+
+<a href="{{ path('app_home') }}" class="back-button">← Retour</a>
+
+<div class="secondary-buttons">
+    <a href="#" class="secondary-button">Classement 🏆</a>
+    <a href="#" class="secondary-button">Mon compte</a>
+</div>
+
 <div class="pokedle-screen">
-
-    <div class="coins-badge">
-        <span>{{ coins }}</span>
-        <img src="{{ asset('images/coin.png') }}" alt="Pièce">
-    </div>
-
     <header class="pokedle-header">
         <a href="{{ path('app_home') }}">
             <img class="pokedle-logo-img" src="{{ asset('images/logo-pokedle.png') }}" alt="Pokédle">
@@ -28,8 +31,12 @@
 
             <div class="mode-pill-group">
                 <a href="{{ path('app_game_classic') }}" class="mode-circle active" title="Mode Classique">?</a>
-                <a href="{{ path('app_game_card') }}" class="mode-circle" title="Mode Carte">🃏</a>
-                <a href="#" class="mode-circle" title="Mode Silhouette">👤</a>
+                <a href="{{ path('app_game_card') }}" class="mode-circle" title="Mode Carte">
+                    <img src="{{ asset('images/icon-card.png') }}" alt="Carte">
+                </a>
+                <a href="{{ path('app_silhouette') }}" class="mode-circle" title="Mode Silhouette">
+                    <img src="{{ asset('images/icon-silhouette.png') }}" alt="Silhouette">
+                </a>
             </div>
 
             <button type="button" class="circle-btn hint-btn" data-open-modal="modal-hint" title="Acheter un indice">💡</button>
@@ -140,16 +147,11 @@
     </section>
 
     <section class="bottom-area">
-        <div class="side-nav-buttons">
-            <a href="#" class="navy-pill-btn">Classement</a>
-            <a href="#" class="navy-pill-btn">Mon Compte</a>
-        </div>
-
         {% if won %}
-            <a href="{{ path('app_game_classic_reset') }}" class="next-game-btn">Jeu suivant</a>
+            <a href="{{ path('app_game_card') }}" class="btn-next">Jeu suivant</a>
         {% else %}
             <div class="legend-card">
-                <div class="legend-title">legende de couleurs</div>
+                <div class="legend-title">Légende des couleurs</div>
                 <div class="legend-items">
                     <div class="legend-item">
                         <span class="legend-square status-correct"></span>
@@ -196,7 +198,7 @@
         <p>1. Trouve le Pokémon<br>Entre le nom d'un Pokémon pour découvrir ses propriétés.<br>La couleur des tuiles t'indique si tu es proche de la réponse :</p>
         <ul class="modal-list">
             <li>🟢 Vert : correspondance exacte</li>
-            <li>🟠 Orange : correspondance partielle</li>
+            <li>🟡 Jaune : correspondance partielle</li>
             <li>🔴 Rouge : aucune correspondance</li>
             <li>⬆️⬇️ Flèches : indiquent si la valeur est plus haute ou plus basse que celle du Pokémon recherché.</li>
         </ul>
@@ -211,7 +213,7 @@
         </ul>
         <hr class="modal-divider">
         <h3 class="modal-subheading">Indices</h3>
-        <p>💡 Avec les pokecoins tu peux acheter des indices pour t'aider ou alors à gagner plus rapidement.</p>
+        <p>💡 Avec les Pokécoins, tu peux acheter des indices pour t'aider ou gagner plus rapidement.</p>
     </div>
 </div>
 
@@ -219,7 +221,7 @@
     <div class="modal-box modal-hint-box">
         <button type="button" class="modal-close" data-close-modal>X</button>
         <div class="modal-coins-pill">{{ coins }} <img src="{{ asset('images/coin.png') }}" alt="Pièce"></div>
-        <p class="hint-question">Voulez-vous un indice ???</p>
+        <p class="hint-question">Voulez-vous un indice ?</p>
         <p class="hint-cost">Coût = 60 <img src="{{ asset('images/coin.png') }}" alt="Pièce"></p>
         <form method="post" action="{{ path('app_game_classic_hint') }}">
             <button type="submit" class="validate-hint-btn" {% if coins < 60 or unlocked_hint %}disabled{% endif %}>
@@ -230,60 +232,66 @@
 </div>
 
 <script>
+(() => {
     const pokemons = {{ pokemons_json|json_encode|raw }};
     const searchInput = document.getElementById('pokemon-search');
     const dropdown = document.getElementById('autocomplete-list');
     const guessForm = document.getElementById('guess-form');
 
-    searchInput.addEventListener('input', () => {
-        const query = searchInput.value.trim().toLowerCase();
-        dropdown.innerHTML = '';
+    if (searchInput && dropdown && guessForm) {
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.trim().toLowerCase();
+            dropdown.innerHTML = '';
 
-        if (!query) {
-            dropdown.classList.add('hidden');
-            return;
-        }
-
-        const matches = pokemons
-            .filter(p => p.name.startsWith(query))
-            .slice(0, 5);
-
-        if (matches.length === 0) {
-            dropdown.classList.add('hidden');
-            return;
-        }
-
-        matches.forEach(pokemon => {
-            const item = document.createElement('div');
-            item.className = 'autocomplete-item';
-            item.innerHTML = `<img src="${pokemon.image}" alt="${pokemon.name}"><span>${pokemon.name}</span>`;
-            item.addEventListener('click', () => {
-                searchInput.value = pokemon.name;
+            if (!query) {
                 dropdown.classList.add('hidden');
-                guessForm.submit();
+                return;
+            }
+
+            const matches = pokemons
+                .filter(p => p.name.startsWith(query))
+                .slice(0, 5);
+
+            if (matches.length === 0) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            matches.forEach(pokemon => {
+                const item = document.createElement('div');
+                item.className = 'autocomplete-item';
+                item.innerHTML = `<img src="${pokemon.image}" alt="${pokemon.name}"><span>${pokemon.name}</span>`;
+                item.addEventListener('click', () => {
+                    searchInput.value = pokemon.name;
+                    dropdown.classList.add('hidden');
+                    guessForm.submit();
+                });
+                dropdown.appendChild(item);
             });
-            dropdown.appendChild(item);
+
+            dropdown.classList.remove('hidden');
         });
 
-        dropdown.classList.remove('hidden');
-    });
-
-    document.addEventListener('click', (e) => {
-        if (!guessForm.contains(e.target)) {
-            dropdown.classList.add('hidden');
-        }
-    });
+        document.addEventListener('click', (e) => {
+            if (document.body.contains(guessForm) && !guessForm.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+    }
 
     document.querySelectorAll('[data-open-modal]').forEach(btn => {
         btn.addEventListener('click', () => {
-            document.getElementById(btn.dataset.openModal).classList.remove('hidden');
+            const modal = document.getElementById(btn.dataset.openModal);
+            if (modal) modal.classList.remove('hidden');
         });
     });
 
     document.querySelectorAll('[data-close-modal]').forEach(btn => {
         btn.addEventListener('click', () => {
-            btn.closest('.pokedle-modal').classList.add('hidden');
+            const modal = btn.closest('.pokedle-modal');
+            if (modal) modal.classList.add('hidden');
         });
     });
+})();
 </script>
 {% endblock %}

@@ -4,34 +4,31 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/classic.css') }}">
     <style>
         .card-stage {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1rem;
-            margin-top: 1rem;
+            gap: 14px;
+            margin-top: 8px;
             position: relative;
             z-index: 2;
         }
         .card-frame {
             position: relative;
-            width: 245px;
-            height: 315px;
+            width: 240px;
+            height: 310px;
             border-radius: 24px;
-            border: 6px solid #092968;
-            background-color: #092968;
+            border: 5px solid #ffdc00;
+            background-color: #0b2d68;
             overflow: hidden;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
             user-select: none;
             -webkit-user-select: none;
         }
         .card-frame.won-frame {
-            height: 345px;
+            height: 340px;
             border-color: #16a34a;
         }
         .card-artwork {
@@ -56,19 +53,21 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.5rem;
-            margin-top: 1rem;
+            gap: 8px;
+            margin-top: 14px;
             position: relative;
             z-index: 2;
         }
         .card-attempt-pill {
             display: flex;
             align-items: center;
-            gap: 1rem;
-            padding: 0.45rem 1.4rem;
-            border-radius: 999px;
+            gap: 14px;
+            padding: 6px 22px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
             min-width: 280px;
-            font-size: 0.78rem;
+            font-size: 19px;
+            font-weight: 700;
         }
         .card-attempt-pill img {
             width: 42px;
@@ -79,13 +78,19 @@
 {% endblock %}
 
 {% block body %}
+<div class="coin-counter">
+    <span>{{ coins }}</span>
+    <img src="{{ asset('images/coin.png') }}" alt="Pièce">
+</div>
+
+<a href="{{ path('app_home') }}" class="back-button">← Retour</a>
+
+<div class="secondary-buttons">
+    <a href="#" class="secondary-button">Classement 🏆</a>
+    <a href="#" class="secondary-button">Mon compte</a>
+</div>
+
 <div class="pokedle-screen">
-
-    <div class="coins-badge">
-        <span>{{ coins }}</span>
-        <img src="{{ asset('images/coin.png') }}" alt="Pièce">
-    </div>
-
     <header class="pokedle-header">
         <a href="{{ path('app_home') }}">
             <img class="pokedle-logo-img" src="{{ asset('images/logo-pokedle.png') }}" alt="Pokédle">
@@ -96,8 +101,12 @@
 
             <div class="mode-pill-group">
                 <a href="{{ path('app_game_classic') }}" class="mode-circle" title="Mode Classique">?</a>
-                <a href="{{ path('app_game_card') }}" class="mode-circle active" title="Mode Carte">🃏</a>
-                <a href="#" class="mode-circle" title="Mode Silhouette">👤</a>
+                <a href="{{ path('app_game_card') }}" class="mode-circle active" title="Mode Carte">
+                    <img src="{{ asset('images/icon-card.png') }}" alt="Carte">
+                </a>
+                <a href="{{ path('app_silhouette') }}" class="mode-circle" title="Mode Silhouette">
+                    <img src="{{ asset('images/icon-silhouette.png') }}" alt="Silhouette">
+                </a>
             </div>
 
             <button type="button" class="circle-btn hint-btn" data-open-modal="modal-hint" title="Acheter un indice">💡</button>
@@ -137,13 +146,8 @@
     </section>
 
     <section class="bottom-area">
-        <div class="side-nav-buttons">
-            <a href="#" class="navy-pill-btn">Classement</a>
-            <a href="#" class="navy-pill-btn">Mon Compte</a>
-        </div>
-
         {% if won %}
-            <a href="{{ path('app_game_card_reset') }}" class="next-game-btn">Jeu suivant</a>
+            <a href="{{ path('app_silhouette') }}" class="btn-next">Jeu suivant</a>
         {% endif %}
     </section>
 
@@ -172,7 +176,7 @@
     <div class="modal-box modal-hint-box">
         <button type="button" class="modal-close" data-close-modal>X</button>
         <div class="modal-coins-pill">{{ coins }} <img src="{{ asset('images/coin.png') }}" alt="Pièce"></div>
-        <p class="hint-question">Voulez-vous un indice ???</p>
+        <p class="hint-question">Voulez-vous un indice ?</p>
         <p class="hint-cost">Coût = 60 <img src="{{ asset('images/coin.png') }}" alt="Pièce"></p>
         <form method="post" action="{{ path('app_game_card_hint') }}">
             <button type="submit" class="validate-hint-btn" {% if coins < 60 or unlocked_hint %}disabled{% endif %}>
@@ -224,7 +228,7 @@
         });
 
         document.addEventListener('click', (e) => {
-            if (!guessForm.contains(e.target)) {
+            if (document.body.contains(guessForm) && !guessForm.contains(e.target)) {
                 dropdown.classList.add('hidden');
             }
         });

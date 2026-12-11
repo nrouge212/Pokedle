@@ -1,0 +1,115 @@
+.resultat-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.resultat-box {
+    position: relative;
+    background: #102a71;
+    border-radius: 28px;
+    padding: 2.5rem 3rem;
+    text-align: center;
+    color: #fff;
+    min-width: 420px;
+}
+
+.modes-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.mode-badge {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mode-badge.done {
+    background: #1ea84b;
+}
+
+.mode-badge img {
+    width: 44px;
+    height: 44px;
+}
+
+.score-line {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.btn-menu {
+    display: inline-block;
+    background: #ffd41f;
+    color: #102a71;
+    font-weight: bold;
+    font-size: 1.4rem;
+    padding: 0.9rem 3.5rem;
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+.btn-help {
+    position: absolute;
+    right: -48px;
+    bottom: 24px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    color: #102a71;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-card {
+    position: relative;
+    background: #0d256c;
+    border: 4px solid #ffd41f;
+    border-radius: 20px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 650px;
+    color: #fff;
+}
+
+.btn-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #e64545;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    font-weight: bold;
+    cursor: pointer;
+}
