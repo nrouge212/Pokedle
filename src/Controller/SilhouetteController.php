@@ -47,7 +47,7 @@ class SilhouetteController extends AbstractController
             $session->set('silhouette_pokemon_id', $pokemon->getId());
             $session->remove('silhouette_hint');
         }
-
+        $won = false;
         // Vérification de la réponse
         if ($request->isMethod('POST')) {
             $answer = trim((string) $request->request->get('answer', ''));
@@ -92,6 +92,7 @@ class SilhouetteController extends AbstractController
             'pokemons_json' => $pokemonsJson,
         ]);
     }
+    
 
     #[Route('/silhouette/indice', name: 'app_silhouette_hint', methods: ['POST'])]
     public function buyHint(

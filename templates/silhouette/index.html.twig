@@ -84,6 +84,17 @@
 
     </header>
 
+      <section class="bottom-area">
+        {% if won %}
+            <a href="{{ path('app_resultat') }}" class="btn-next">Voir le résultat</a>
+        {% endif %}
+
+        <div class="side-nav-buttons">
+            <a href="#" class="navy-pill-btn">Classement</a>
+            <a href="#" class="navy-pill-btn">Mon Compte</a>
+        </div>
+    </section>
+    
     <!-- Indice actif -->
     {% if unlocked_hint %}
         <div class="active-hint-banner">
