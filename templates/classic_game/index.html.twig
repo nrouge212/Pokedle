@@ -148,7 +148,10 @@
 
     <section class="bottom-area">
         {% if won %}
-            <a href="{{ path('app_game_card') }}" class="btn-next">Jeu suivant</a>
+            <div class="next-game-container">
+                <a href="{{ path('app_game_card') }}" class="btn-jeu-suivant">jeu suivant</a>
+            </div>
+
         {% else %}
             <div class="legend-card">
                 <div class="legend-title">Légende des couleurs</div>
