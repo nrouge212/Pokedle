@@ -86,7 +86,9 @@
 
     <section class="bottom-area">
         {% if won %}
-            <a href="{{ path('app_silhouette_finish') }}" class="btn-next">Voir le résultat</a>
+            <div class="next-game-container">
+                <a href="{{ path('app_silhouette_finish') }}" class="btn-jeu-suivant">Résultat</a>
+            </div>
         {% endif %}
     </section>
 
