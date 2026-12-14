@@ -4,30 +4,132 @@
 
 {% block stylesheets %}
     {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/classic.css') }}">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /*MODE SILHOUETTE*/
 
-    <link rel="stylesheet" href="{{ asset('css/silhouette.css') }}">
+        .board-container {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        /* Carte du Pokémon */
+
+        .silhouette-card {
+            width: 260px;
+            height: 260px;
+            background-color: #0b2d68;
+            border: 3px solid #ffdc00;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        /* Pokemon noircit */
+
+        .silhouette-card .pokemon-sprite {
+            width: 100%;
+            height: 100%;
+            max-width: 220px;
+            max-height: 220px;
+            object-fit: contain;
+            image-rendering: pixelated;
+            filter: brightness(0) !important;
+        }
+
+        /* Messages */
+
+        .game-messages {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .success-message,
+        .error-message {
+            width: fit-content;
+            max-width: 90%;
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-size: 17px;
+            font-weight: 700;
+            text-align: center;
+            border: 2px solid #ffdc00;
+        }
+
+        .success-message {
+            background-color: #16a34a;
+            color: #ffffff;
+        }
+
+        .error-message {
+            background-color: #ef4444;
+            color: #ffffff;
+        }
+
+        /* Barre de recherche */
+
+        .board-container + .search-section {
+            margin-top: 20px;
+        }
+
+        /* Bouton résultat */
+
+        .board-container ~ .bottom-area {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 600px) {
+            .silhouette-card {
+                width: 220px;
+                height: 220px;
+            }
+
+            .silhouette-card .pokemon-sprite {
+                max-width: 185px;
+                max-height: 185px;
+            }
+
+            .game-messages {
+                padding: 0 10px;
+            }
+
+            .success-message,
+            .error-message {
+                font-size: 15px;
+            }
+        }
+    </style>
 {% endblock %}
 
 {% block body %}
 
+<div class="coin-counter">
+    <span>{{ coins }}</span>
+    <img src="{{ asset('images/coin.png') }}" alt="Pièce">
+</div>
+
+<a href="{{ path('app_home') }}" class="back-button">← Retour</a>
+
+<div class="secondary-buttons">
+    <a href="#" class="secondary-button">Classement 🏆</a>
+    <a href="#" class="secondary-button">Mon compte</a>
+</div>
+
 <div class="pokedle-screen">
 
-    <!-- Bouton retour -->
-    <a href="{{ path('app_home') }}" class="back-button">
-        ← Retour
-    </a>
-
-    <!-- Compteur de pièces -->
-    <div class="coin-counter">
-        <span>{{ coins }}</span>
-        <img src="{{ asset('images/coin.png') }}" alt="Pièces">
-    </div>
-
-    <!-- En-tête -->
     <header class="pokedle-header">
 
         <a href="{{ path('app_home') }}">
@@ -40,18 +142,15 @@
 
         <nav class="mode-toolbar">
 
-            <!-- Bouton À propos -->
             <button
                 type="button"
                 class="circle-btn help-btn"
                 data-open-modal="modal-about"
                 title="À propos"
-                aria-label="À propos de Pokédle"
             >
                 ?
             </button>
 
-            <!-- Navigation entre les modes -->
             <div class="mode-pill-group">
 
                 <a
@@ -67,7 +166,7 @@
                     class="mode-circle"
                     title="Mode Carte"
                 >
-                    <img src="{{ asset('images/icon-card.png') }}" alt="Mode Carte">
+                    <img src="{{ asset('images/icon-card.png') }}" alt="Carte">
                 </a>
 
                 <a
@@ -75,18 +174,16 @@
                     class="mode-circle active"
                     title="Mode Silhouette"
                 >
-                    <img src="{{ asset('images/icon-silhouette.png') }}" alt="Mode Silhouette">
+                    <img src="{{ asset('images/icon-silhouette.png') }}" alt="Silhouette">
                 </a>
 
             </div>
 
-            <!-- Bouton indice -->
             <button
                 type="button"
                 class="circle-btn hint-btn"
                 data-open-modal="modal-hint"
                 title="Acheter un indice"
-                aria-label="Acheter un indice"
             >
                 💡
             </button>
@@ -95,24 +192,13 @@
 
     </header>
 
-    <!-- Bouton résultat -->
-    <section class="bottom-area">
-        {% if won %}
-            <div class="next-game-container">
-                <a href="{{ path('app_silhouette_finish') }}" class="btn-jeu-suivant">Résultat</a>
-            </div>
-        {% endif %}
-    </section>
-
-    <!-- Indice actif -->
     {% if unlocked_hint %}
         <div class="active-hint-banner">
             Indice : {{ unlocked_hint }}
         </div>
     {% endif %}
 
-    <!-- Zone de jeu -->
-    <main class="silhouette-game">
+    <main class="board-container">
 
         <div class="showcase-card silhouette-card">
 
@@ -132,7 +218,6 @@
 
         </div>
 
-        <!-- Messages -->
         <div class="game-messages">
 
             {% for message in app.flashes('success') %}
@@ -149,48 +234,49 @@
 
         </div>
 
-        <!-- Barre de recherche -->
-        <section class="search-section">
-
-            <form
-                method="post"
-                action="{{ path('app_silhouette') }}"
-                id="guess-form"
-                class="search-wrapper"
-            >
-
-                <input
-                    type="text"
-                    id="pokemon-search"
-                    name="answer"
-                    placeholder="Entrez un nom de Pokémon..."
-                    autocomplete="off"
-                    required
-                >
-
-                <div
-                    id="autocomplete-list"
-                    class="autocomplete-dropdown hidden"
-                ></div>
-
-            </form>
-
-        </section>
-
     </main>
 
-    <!-- Boutons secondaires -->
-    <div class="secondary-buttons">
+    <section class="search-section">
 
-        <a href="#" class="secondary-button">
-            Classement 🏆
-        </a>
+        <form
+            method="post"
+            action="{{ path('app_silhouette') }}"
+            id="guess-form"
+            class="search-wrapper"
+        >
 
-        <a href="#" class="secondary-button">
-            Mon compte
-        </a>
+            <input
+                type="text"
+                id="pokemon-search"
+                name="answer"
+                placeholder="Entrez un nom de Pokémon..."
+                autocomplete="off"
+                required
+            >
 
-    </div>
+            <div
+                id="autocomplete-list"
+                class="autocomplete-dropdown hidden"
+            ></div>
+
+        </form>
+
+    </section>
+
+    <section class="bottom-area">
+
+        {% if won %}
+            <div class="next-game-container">
+                <a
+                    href="{{ path('app_silhouette_finish') }}"
+                    class="btn-jeu-suivant"
+                >
+                    Résultat
+                </a>
+            </div>
+        {% endif %}
+
+    </section>
 
 </div>
 
@@ -203,14 +289,11 @@
             type="button"
             class="modal-close"
             data-close-modal
-            aria-label="Fermer"
         >
             X
         </button>
 
-        <h2 class="modal-heading">
-            À propos
-        </h2>
+        <h2 class="modal-heading">À propos</h2>
 
         <p>🎮 Comment jouer ?</p>
 
@@ -230,12 +313,10 @@
 
         <hr class="modal-divider">
 
-        <h3 class="modal-subheading">
-            Indices
-        </h3>
+        <h3 class="modal-subheading">Indices</h3>
 
         <p>
-            💡 Avec tes Pokécoins, tu peux acheter un indice pour
+            💡 Avec les Pokécoins, tu peux acheter un indice pour
             découvrir le premier type et l'habitat du Pokémon.
         </p>
 
@@ -252,55 +333,48 @@
             type="button"
             class="modal-close"
             data-close-modal
-            aria-label="Fermer"
         >
             X
         </button>
 
         <div class="modal-coins-pill">
             {{ coins }}
-            <img src="{{ asset('images/coin.png') }}" alt="Pièces">
+            <img src="{{ asset('images/coin.png') }}" alt="Pièce">
         </div>
 
-        {% if unlocked_hint %}
-
-            <p class="hint-question">
+        <p class="hint-question">
+            {% if unlocked_hint %}
                 Tu as déjà acheté l'indice de ce Pokémon !
-            </p>
-
-            <div class="active-hint-banner">
-                {{ unlocked_hint }}
-            </div>
-
-        {% else %}
-
-            <p class="hint-question">
+            {% else %}
                 Voulez-vous un indice ?
-            </p>
+            {% endif %}
+        </p>
+
+        {% if not unlocked_hint %}
 
             <p class="hint-cost">
                 Coût = 60
-                <img src="{{ asset('images/coin.png') }}" alt="Pièces">
+                <img src="{{ asset('images/coin.png') }}" alt="Pièce">
             </p>
 
-            <form method="post" action="{{ path('app_silhouette_hint') }}">
+        {% endif %}
 
-                <button
-                    type="submit"
-                    class="validate-hint-btn"
-                    {% if coins < 60 %}disabled{% endif %}
-                >
-                    Valider
-                </button>
+        <form method="post" action="{{ path('app_silhouette_hint') }}">
 
-            </form>
+            <button
+                type="submit"
+                class="validate-hint-btn"
+                {% if coins < 60 or unlocked_hint %}disabled{% endif %}
+            >
+                Valider
+            </button>
 
-            {% if coins < 60 %}
-                <p class="hint-error">
-                    Tu n'as pas assez de pièces !
-                </p>
-            {% endif %}
+        </form>
 
+        {% if coins < 60 and not unlocked_hint %}
+            <p class="hint-error">
+                Tu n'as pas assez de pièces !
+            </p>
         {% endif %}
 
     </div>
@@ -450,7 +524,7 @@
 
         });
 
-        // Fermer avec la touche Échap
+        // Fermer avec Échap
         if (!document.documentElement.dataset.escapeInitialized) {
 
             document.documentElement.dataset.escapeInitialized = 'true';
@@ -469,10 +543,7 @@
 
     }
 
-    // Chargement classique
     document.addEventListener('DOMContentLoaded', initializeSilhouette);
-
-    // Navigation avec Symfony UX Turbo
     document.addEventListener('turbo:load', initializeSilhouette);
 
 })();
