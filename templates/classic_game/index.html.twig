@@ -53,7 +53,7 @@
         </div>
     {% endif %}
 
-    <main class="board-container">
+    <main class="board-container classic-board">
         <div class="showcase-card {{ won ? 'status-correct' : (latest_attempt ? 'status-wrong' : 'empty-slot') }}">
             {% if latest_attempt %}
                 <img src="{{ latest_attempt.pokemon.image }}" alt="{{ latest_attempt.pokemon.name }}">
