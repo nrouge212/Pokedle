@@ -9,9 +9,10 @@
 
 {% block body %}
 <div class="coin-counter">
-    <span>{{ is_training ? '∞' : coins }}</span>
+    <span>{{ coins }}</span>
     <img src="{{ asset('images/coin.png') }}" alt="Pièce">
 </div>
+
 
 <a href="{{ path('app_home') }}" class="back-button">← Retour</a>
 
