@@ -4,30 +4,132 @@
 
 {% block stylesheets %}
     {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/classic.css') }}">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /*MODE SILHOUETTE*/
 
-    <link rel="stylesheet" href="{{ asset('css/silhouette.css') }}">
+        .board-container {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        /* Carte du Pokémon */
+
+        .silhouette-card {
+            width: 260px;
+            height: 260px;
+            background-color: #0b2d68;
+            border: 3px solid #ffdc00;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        /* Pokemon noircit */
+
+        .silhouette-card .pokemon-sprite {
+            width: 100%;
+            height: 100%;
+            max-width: 220px;
+            max-height: 220px;
+            object-fit: contain;
+            image-rendering: pixelated;
+            filter: brightness(0) !important;
+        }
+
+        /* Messages */
+
+        .game-messages {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .success-message,
+        .error-message {
+            width: fit-content;
+            max-width: 90%;
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-size: 17px;
+            font-weight: 700;
+            text-align: center;
+            border: 2px solid #ffdc00;
+        }
+
+        .success-message {
+            background-color: #16a34a;
+            color: #ffffff;
+        }
+
+        .error-message {
+            background-color: #ef4444;
+            color: #ffffff;
+        }
+
+        /* Barre de recherche */
+
+        .board-container + .search-section {
+            margin-top: 20px;
+        }
+
+        /* Bouton résultat */
+
+        .board-container ~ .bottom-area {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 600px) {
+            .silhouette-card {
+                width: 220px;
+                height: 220px;
+            }
+
+            .silhouette-card .pokemon-sprite {
+                max-width: 185px;
+                max-height: 185px;
+            }
+
+            .game-messages {
+                padding: 0 10px;
+            }
+
+            .success-message,
+            .error-message {
+                font-size: 15px;
+            }
+        }
+    </style>
 {% endblock %}
 
 {% block body %}
 
+<div class="coin-counter">
+    <span>{{ coins }}</span>
+    <img src="{{ asset('images/coin.png') }}" alt="Pièce">
+</div>
+
+<a href="{{ path('app_home') }}" class="back-button">← Retour</a>
+
+<div class="secondary-buttons">
+    <a href="#" class="secondary-button">Classement 🏆</a>
+    <a href="#" class="secondary-button">Mon compte</a>
+</div>
+
 <div class="pokedle-screen">
 
-    <!-- Bouton retour -->
-    <a href="{{ path('app_home') }}" class="back-button">
-        ← Retour
-    </a>
-
-    <!-- Compteur de pièces -->
-    <div class="coin-counter">
-        <span>{{ coins }}</span>
-        <img src="{{ asset('images/coin.png') }}" alt="Pièces">
-    </div>
-
-    <!-- En-tête -->
     <header class="pokedle-header">
 
         <a href="{{ path('app_home') }}">
@@ -51,22 +153,28 @@
 
             <div class="mode-pill-group">
 
-                <a href="{{ path('app_game_classic') }}"
-                   class="mode-circle"
-                   title="Mode Classique">
+                <a
+                    href="{{ path('app_game_classic') }}"
+                    class="mode-circle"
+                    title="Mode Classique"
+                >
                     ?
                 </a>
 
-                <a href="{{ path('app_game_card') }}"
-                   class="mode-circle"
-                   title="Mode Carte">
-                    <img src="{{ asset('images/icon-card.png') }}" alt="Mode Carte">
+                <a
+                    href="{{ path('app_game_card') }}"
+                    class="mode-circle"
+                    title="Mode Carte"
+                >
+                    <img src="{{ asset('images/icon-card.png') }}" alt="Carte">
                 </a>
 
-                <a href="{{ path('app_silhouette') }}"
-                   class="mode-circle active"
-                   title="Mode Silhouette">
-                    <img src="{{ asset('images/icon-silhouette.png') }}" alt="Mode Silhouette">
+                <a
+                    href="{{ path('app_silhouette') }}"
+                    class="mode-circle active"
+                    title="Mode Silhouette"
+                >
+                    <img src="{{ asset('images/icon-silhouette.png') }}" alt="Silhouette">
                 </a>
 
             </div>
@@ -84,26 +192,16 @@
 
     </header>
 
-    <section class="bottom-area">
-        {% if won %}
-            <div class="next-game-container">
-                <a href="{{ path('app_silhouette_finish') }}" class="btn-jeu-suivant">Résultat</a>
-            </div>
-        {% endif %}
-    </section>
-
-
-    <!-- Indice actif -->
     {% if unlocked_hint %}
         <div class="active-hint-banner">
             Indice : {{ unlocked_hint }}
         </div>
     {% endif %}
 
-    <!-- Zone de jeu -->
-    <main class="silhouette-game">
+    <main class="board-container">
 
         <div class="showcase-card silhouette-card">
+
             {% if pokemon.image starts with 'http' %}
                 <img
                     src="{{ pokemon.image }}"
@@ -117,49 +215,68 @@
                     class="pokemon-sprite"
                 >
             {% endif %}
+
         </div>
 
-        <!-- Messages -->
         <div class="game-messages">
+
             {% for message in app.flashes('success') %}
-                <div class="success-message">{{ message }}</div>
+                <div class="success-message">
+                    {{ message }}
+                </div>
             {% endfor %}
 
             {% for message in app.flashes('error') %}
-                <div class="error-message">{{ message }}</div>
+                <div class="error-message">
+                    {{ message }}
+                </div>
             {% endfor %}
+
         </div>
-
-        <!-- Barre de recherche -->
-        <section class="search-section">
-
-            <form
-                method="post"
-                action="{{ path('app_silhouette') }}"
-                id="guess-form"
-                class="search-wrapper"
-            >
-                <input
-                    type="text"
-                    id="pokemon-search"
-                    name="answer"
-                    placeholder="Entrez un nom de Pokémon..."
-                    autocomplete="off"
-                    required
-                >
-
-                <div id="autocomplete-list" class="autocomplete-dropdown hidden"></div>
-            </form>
-
-        </section>
 
     </main>
 
-    <!-- Boutons secondaires : même mise en forme que Classique -->
-    <div class="secondary-buttons">
-        <a href="#" class="secondary-button">Classement 🏆</a>
-        <a href="#" class="secondary-button">Mon compte</a>
-    </div>
+    <section class="search-section">
+
+        <form
+            method="post"
+            action="{{ path('app_silhouette') }}"
+            id="guess-form"
+            class="search-wrapper"
+        >
+
+            <input
+                type="text"
+                id="pokemon-search"
+                name="answer"
+                placeholder="Entrez un nom de Pokémon..."
+                autocomplete="off"
+                required
+            >
+
+            <div
+                id="autocomplete-list"
+                class="autocomplete-dropdown hidden"
+            ></div>
+
+        </form>
+
+    </section>
+
+    <section class="bottom-area">
+
+        {% if won %}
+            <div class="next-game-container">
+                <a
+                    href="{{ path('app_silhouette_finish') }}"
+                    class="btn-jeu-suivant"
+                >
+                    Résultat
+                </a>
+            </div>
+        {% endif %}
+
+    </section>
 
 </div>
 
@@ -168,7 +285,13 @@
 
     <div class="modal-box modal-about-box">
 
-        <button type="button" class="modal-close" data-close-modal>X</button>
+        <button
+            type="button"
+            class="modal-close"
+            data-close-modal
+        >
+            X
+        </button>
 
         <h2 class="modal-heading">À propos</h2>
 
@@ -193,7 +316,7 @@
         <h3 class="modal-subheading">Indices</h3>
 
         <p>
-            💡 Avec tes Pokécoins, tu peux acheter un indice pour
+            💡 Avec les Pokécoins, tu peux acheter un indice pour
             découvrir le premier type et l'habitat du Pokémon.
         </p>
 
@@ -206,46 +329,52 @@
 
     <div class="modal-box modal-hint-box">
 
-        <button type="button" class="modal-close" data-close-modal>X</button>
+        <button
+            type="button"
+            class="modal-close"
+            data-close-modal
+        >
+            X
+        </button>
 
         <div class="modal-coins-pill">
             {{ coins }}
-            <img src="{{ asset('images/coin.png') }}" alt="Pièces">
+            <img src="{{ asset('images/coin.png') }}" alt="Pièce">
         </div>
 
-        {% if unlocked_hint %}
-
-            <p class="hint-question">
+        <p class="hint-question">
+            {% if unlocked_hint %}
                 Tu as déjà acheté l'indice de ce Pokémon !
-            </p>
+            {% else %}
+                Voulez-vous un indice ?
+            {% endif %}
+        </p>
 
-            <div class="active-hint-banner">
-                {{ unlocked_hint }}
-            </div>
-
-        {% else %}
-
-            <p class="hint-question">Voulez-vous un indice ?</p>
+        {% if not unlocked_hint %}
 
             <p class="hint-cost">
                 Coût = 60
-                <img src="{{ asset('images/coin.png') }}" alt="Pièces">
+                <img src="{{ asset('images/coin.png') }}" alt="Pièce">
             </p>
 
-            <form method="post" action="{{ path('app_silhouette_hint') }}">
-                <button
-                    type="submit"
-                    class="validate-hint-btn"
-                    {% if coins < 60 %}disabled{% endif %}
-                >
-                    Valider
-                </button>
-            </form>
+        {% endif %}
 
-            {% if coins < 60 %}
-                <p class="hint-error">Tu n'as pas assez de pièces !</p>
-            {% endif %}
+        <form method="post" action="{{ path('app_silhouette_hint') }}">
 
+            <button
+                type="submit"
+                class="validate-hint-btn"
+                {% if coins < 60 or unlocked_hint %}disabled{% endif %}
+            >
+                Valider
+            </button>
+
+        </form>
+
+        {% if coins < 60 and not unlocked_hint %}
+            <p class="hint-error">
+                Tu n'as pas assez de pièces !
+            </p>
         {% endif %}
 
     </div>
@@ -254,96 +383,170 @@
 
 <!-- JavaScript -->
 <script>
-    const pokemons = {{ pokemons_json|json_encode|raw }};
+(() => {
 
-    const searchInput = document.getElementById('pokemon-search');
-    const dropdown = document.getElementById('autocomplete-list');
-    const guessForm = document.getElementById('guess-form');
+    function initializeSilhouette() {
 
-    searchInput.addEventListener('input', () => {
+        const pokemons = {{ pokemons_json|json_encode|raw }};
 
-        const query = searchInput.value.trim().toLowerCase();
+        const searchInput = document.getElementById('pokemon-search');
+        const dropdown = document.getElementById('autocomplete-list');
+        const guessForm = document.getElementById('guess-form');
 
-        dropdown.innerHTML = '';
+        // Autocomplétion
+        if (searchInput && dropdown && guessForm && !searchInput.dataset.initialized) {
 
-        if (!query) {
-            dropdown.classList.add('hidden');
-            return;
-        }
+            searchInput.dataset.initialized = 'true';
 
-        const matches = pokemons
-            .filter(pokemon =>
-                pokemon.name.toLowerCase().startsWith(query)
-            )
-            .slice(0, 5);
+            searchInput.addEventListener('input', () => {
 
-        if (matches.length === 0) {
-            dropdown.classList.add('hidden');
-            return;
-        }
+                const query = searchInput.value.trim().toLowerCase();
 
-        matches.forEach(pokemon => {
+                dropdown.innerHTML = '';
 
-            const item = document.createElement('div');
-            item.className = 'autocomplete-item';
+                if (!query) {
+                    dropdown.classList.add('hidden');
+                    return;
+                }
 
-            const img = document.createElement('img');
+                const matches = pokemons
+                    .filter(pokemon =>
+                        pokemon.name.toLowerCase().startsWith(query)
+                    )
+                    .slice(0, 5);
 
-            if (pokemon.image) {
-                img.src = pokemon.image.startsWith('http')
-                    ? pokemon.image
-                    : '/' + pokemon.image.replace(/^\/+/, '');
-            }
+                if (matches.length === 0) {
+                    dropdown.classList.add('hidden');
+                    return;
+                }
 
-            img.alt = pokemon.name;
+                matches.forEach(pokemon => {
 
-            const name = document.createElement('span');
-            name.textContent = pokemon.name;
+                    const item = document.createElement('div');
+                    item.className = 'autocomplete-item';
 
-            item.appendChild(img);
-            item.appendChild(name);
+                    const img = document.createElement('img');
 
-            item.addEventListener('click', () => {
-                searchInput.value = pokemon.name;
-                dropdown.classList.add('hidden');
-                guessForm.submit();
+                    if (pokemon.image) {
+                        img.src = pokemon.image.startsWith('http')
+                            ? pokemon.image
+                            : '/' + pokemon.image.replace(/^\/+/, '');
+                    }
+
+                    img.alt = pokemon.name;
+
+                    const name = document.createElement('span');
+                    name.textContent = pokemon.name;
+
+                    item.appendChild(img);
+                    item.appendChild(name);
+
+                    item.addEventListener('click', () => {
+                        searchInput.value = pokemon.name;
+                        dropdown.classList.add('hidden');
+                        guessForm.submit();
+                    });
+
+                    dropdown.appendChild(item);
+
+                });
+
+                dropdown.classList.remove('hidden');
+
             });
 
-            dropdown.appendChild(item);
-        });
+            document.addEventListener('click', event => {
+                if (!guessForm.contains(event.target)) {
+                    dropdown.classList.add('hidden');
+                }
+            });
 
-        dropdown.classList.remove('hidden');
-    });
-
-    document.addEventListener('click', event => {
-        if (!guessForm.contains(event.target)) {
-            dropdown.classList.add('hidden');
         }
-    });
 
-    document.querySelectorAll('[data-open-modal]').forEach(button => {
-        button.addEventListener('click', () => {
-            const modal = document.getElementById(button.dataset.openModal);
+        // Ouvrir les fenêtres modales
+        document.querySelectorAll('[data-open-modal]').forEach(button => {
 
-            if (modal) {
-                modal.classList.remove('hidden');
+            if (button.dataset.modalInitialized) {
+                return;
             }
-        });
-    });
 
-    document.querySelectorAll('[data-close-modal]').forEach(button => {
-        button.addEventListener('click', () => {
-            button.closest('.pokedle-modal').classList.add('hidden');
-        });
-    });
+            button.dataset.modalInitialized = 'true';
 
-    document.querySelectorAll('.pokedle-modal').forEach(modal => {
-        modal.addEventListener('click', event => {
-            if (event.target === modal) {
-                modal.classList.add('hidden');
+            button.addEventListener('click', () => {
+
+                const modal = document.getElementById(button.dataset.openModal);
+
+                if (modal) {
+                    modal.classList.remove('hidden');
+                }
+
+            });
+
+        });
+
+        // Fermer avec le bouton X
+        document.querySelectorAll('[data-close-modal]').forEach(button => {
+
+            if (button.dataset.modalInitialized) {
+                return;
             }
+
+            button.dataset.modalInitialized = 'true';
+
+            button.addEventListener('click', () => {
+
+                const modal = button.closest('.pokedle-modal');
+
+                if (modal) {
+                    modal.classList.add('hidden');
+                }
+
+            });
+
         });
-    });
+
+        // Fermer en cliquant sur le fond
+        document.querySelectorAll('.pokedle-modal').forEach(modal => {
+
+            if (modal.dataset.modalInitialized) {
+                return;
+            }
+
+            modal.dataset.modalInitialized = 'true';
+
+            modal.addEventListener('click', event => {
+
+                if (event.target === modal) {
+                    modal.classList.add('hidden');
+                }
+
+            });
+
+        });
+
+        // Fermer avec Échap
+        if (!document.documentElement.dataset.escapeInitialized) {
+
+            document.documentElement.dataset.escapeInitialized = 'true';
+
+            document.addEventListener('keydown', event => {
+
+                if (event.key === 'Escape') {
+                    document.querySelectorAll('.pokedle-modal').forEach(modal => {
+                        modal.classList.add('hidden');
+                    });
+                }
+
+            });
+
+        }
+
+    }
+
+    document.addEventListener('DOMContentLoaded', initializeSilhouette);
+    document.addEventListener('turbo:load', initializeSilhouette);
+
+})();
 </script>
 
 {% endblock %}
