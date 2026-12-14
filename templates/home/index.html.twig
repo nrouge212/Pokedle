@@ -1,4 +1,3 @@
-
 {% extends 'base.html.twig' %}
 
 {% block title %}Pokedle - Accueil{% endblock %}
@@ -40,7 +39,7 @@
 
         <div class="menu-buttons">
 
-            <a href="{{ path('app_game_classic') }}" class="menu-button play-button">
+            <a href="{{ path('app_game_classic', { mode: 'daily' }) }}" class="menu-button play-button">
                 <span>Jouer</span>
                 <img src="{{ asset('images/icon-game.png') }}"
                      class="button-icon" alt="">
@@ -52,7 +51,7 @@
                      class="training-icon" alt="">
             </div>
 
-            <a href="{{ path('app_game_classic_train') }}" class="menu-button">
+            <a href="{{ path('app_game_classic_training') }}" class="menu-button">
                 <span>Wordle</span>
                 <img src="{{ asset('images/icon-loupe.png') }}"
                      class="button-icon" alt="">

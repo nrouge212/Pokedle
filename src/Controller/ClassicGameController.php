@@ -19,7 +19,23 @@ final class ClassicGameController extends AbstractController
         PokemonRepository $pokemonRepository,
         SessionInterface $session
     ): Response {
+        if ($request->query->get('mode') === 'training') {
+            $session->set('classic_training', true);
+        } elseif ($request->query->get('mode') === 'daily') {
+            $session->set('classic_training', false);
+        }
+
+        $isTraining = (bool) $session->get('classic_training', false);
         $allPokemons = $pokemonRepository->findAll();
+
+        // Initialisation de la run Daily (100 pts par mode) si ce n'est pas l'entraînement
+        if (!$isTraining && !$session->has('pokedle_run')) {
+            $session->set('pokedle_run', [
+                'classic' => ['done' => false, 'score' => 100, 'attempts' => 0, 'hints' => 0],
+                'card' => ['done' => false, 'score' => 100, 'attempts' => 0, 'hints' => 0],
+                'silhouette' => ['done' => false, 'score' => 100, 'attempts' => 0, 'hints' => 0],
+            ]);
+        }
 
         if (!$session->has('classic_target_id') && count($allPokemons) > 0) {
             $randomPokemon = $allPokemons[array_rand($allPokemons)];
@@ -42,6 +58,20 @@ final class ClassicGameController extends AbstractController
             if ($guessedPokemon && !in_array($guessedPokemon->getId(), $attemptIds, true)) {
                 array_unshift($attemptIds, $guessedPokemon->getId());
                 $session->set('classic_attempts', $attemptIds);
+
+                // Gestion des points uniquement en mode Daily / classement
+                if (!$isTraining && $target && $session->has('pokedle_run')) {
+                    $run = $session->get('pokedle_run');
+                    $run['classic']['attempts'] = ($run['classic']['attempts'] ?? 0) + 1;
+
+                    if ($guessedPokemon->getId() === $target->getId()) {
+                        $run['classic']['done'] = true;
+                    } else {
+                        $run['classic']['score'] = max(0, ($run['classic']['score'] ?? 100) - 15);
+                    }
+
+                    $session->set('pokedle_run', $run);
+                }
             }
 
             return $this->redirectToRoute('app_game_classic');
@@ -69,10 +99,51 @@ final class ClassicGameController extends AbstractController
             'attempts' => $attempts,
             'latest_attempt' => $attempts[0] ?? null,
             'won' => $won,
+            'is_training' => $isTraining,
             'coins' => $this->getCurrentCoins($session),
             'unlocked_hint' => $session->get('classic_hint'),
             'pokemons_json' => $pokemonsJson,
         ]);
+    }
+
+    #[Route('/classique/entrainement', name: 'app_game_classic_training', methods: ['GET'])]
+    public function startTraining(PokemonRepository $pokemonRepository, SessionInterface $session): Response
+    {
+        $session->set('classic_training', true);
+        $session->remove('classic_target_id');
+        $session->remove('classic_attempts');
+        $session->remove('classic_hint');
+
+        $allPokemons = $pokemonRepository->findAll();
+        if (count($allPokemons) > 0) {
+            $randomPokemon = $allPokemons[array_rand($allPokemons)];
+            $session->set('classic_target_id', $randomPokemon->getId());
+            $session->set('classic_attempts', []);
+        }
+
+        return $this->redirectToRoute('app_game_classic');
+    }
+
+    #[Route('/classique/rejouer', name: 'app_game_classic_replay', methods: ['GET'])]
+    public function replayTraining(PokemonRepository $pokemonRepository, SessionInterface $session): Response
+    {
+        $currentId = $session->get('classic_target_id');
+        $allPokemons = $pokemonRepository->findAll();
+
+        $session->remove('classic_hint');
+        $session->set('classic_attempts', []);
+
+        if (count($allPokemons) > 0) {
+            $candidates = array_values(array_filter(
+                $allPokemons,
+                static fn (Pokemon $p): bool => $p->getId() !== $currentId
+            ));
+            $pool = count($candidates) > 0 ? $candidates : $allPokemons;
+            $nextPokemon = $pool[array_rand($pool)];
+            $session->set('classic_target_id', $nextPokemon->getId());
+        }
+
+        return $this->redirectToRoute('app_game_classic');
     }
 
     #[Route('/classique/indice', name: 'app_game_classic_hint', methods: ['POST'])]
@@ -81,12 +152,23 @@ final class ClassicGameController extends AbstractController
         SessionInterface $session,
         EntityManagerInterface $entityManager
     ): Response {
+        $isTraining = (bool) $session->get('classic_training', false);
         $cost = 60;
         $coins = $this->getCurrentCoins($session);
         $target = $pokemonRepository->find($session->get('classic_target_id'));
 
-        if ($target && !$session->has('classic_hint') && $coins >= $cost) {
-            $this->deductCoins($session, $entityManager, $cost);
+        if ($target && !$session->has('classic_hint') && ($isTraining || $coins >= $cost)) {
+            if (!$isTraining) {
+                $this->deductCoins($session, $entityManager, $cost);
+
+                if ($session->has('pokedle_run')) {
+                    $run = $session->get('pokedle_run');
+                    $run['classic']['hints'] = ($run['classic']['hints'] ?? 0) + 1;
+                    $run['classic']['score'] = max(0, ($run['classic']['score'] ?? 100) - 10);
+                    $session->set('pokedle_run', $run);
+                }
+            }
+
             $types = $this->extractTypeNames($target);
             $firstType = ucfirst($types[0] ?? 'Inconnu');
             $habitat = ucfirst((string) ($target->getHabitat() ?? 'Inconnu'));
